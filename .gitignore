@@ -1,1 +1,37 @@
+# Virtual environments
+# Virtual environments
 env/
+venv/
+.venv/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Editor / IDE
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+venv/
+.venv/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Editor / IDE
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
