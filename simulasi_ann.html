@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ilustrasi Proses ANN — Presentasi Tugas Besar IB 2026</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --teal: #2dd4bf;
+    --purple: #a78bfa;
+    --coral: #fb7185;
+    --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .slide {
+    width: 100%;
+    max-width: 1040px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 28px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .title h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.01em; }
+  .title p { font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+
+  .mode-switch {
+    display: inline-flex;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .18s;
+  }
+  .mode-btn.active { background: var(--blue); color: #09131f; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .step-pill {
+    background: #0f172a;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .step-pill span { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+  .step-pill.active {
+    border-color: var(--teal);
+    background: rgba(45, 212, 191, 0.14);
+    color: var(--text);
+  }
+  .step-pill.back.active {
+    border-color: var(--coral);
+    background: rgba(251, 113, 133, 0.16);
+    color: #fecdd3;
+  }
+
+  .stage {
+    background: radial-gradient(circle at 50% 45%, #16233a 0%, #0b1222 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 6px;
+  }
+  svg { width: 100%; height: 360px; display: block; }
+
+  .caption {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #0f172a;
+    border-left: 5px solid var(--teal);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .caption.back { border-left-color: var(--coral); }
+  .caption-text { flex: 1; min-width: 260px; font-size: 0.98rem; line-height: 1.5; }
+  .caption-text strong { color: var(--amber); }
+
+  .nav-btns { display: flex; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 9px 15px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .btn:hover { border-color: var(--blue); }
+  .btn.primary { background: var(--teal); color: #08131d; border-color: var(--teal); }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  .hint {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  @keyframes flow {
+    from { stroke-dashoffset: 28; }
+    to { stroke-dashoffset: 0; }
+  }
+  .flow-fwd { stroke-dasharray: 7 7; animation: flow 0.75s linear infinite; }
+  .flow-bwd { stroke-dasharray: 7 7; animation: flow 0.75s linear infinite reverse; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <div class="top-bar">
+    <div class="title">
+      <h1>Alur Kerja Artificial Neural Network (ANN)</h1>
+      <p>Ilustrasi Ringkas untuk Presentasi — Tugas Besar Inteligensi Buatan 2026</p>
+    </div>
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="binary">Binary-Class (PhiUSIIL)</button>
+      <button class="mode-btn" data-mode="multi">Multi-Class (Student Dropout)</button>
+    </div>
+  </div>
+
+  <div class="steps" id="stepsBar">
+    <div class="step-pill active" data-step="0"><span>Tahap 1</span>Input Data (X)</div>
+    <div class="step-pill" data-step="1"><span>Tahap 2</span>Hidden Layer + Aktivasi</div>
+    <div class="step-pill" data-step="2"><span>Tahap 3</span>Output &amp; Prediksi</div>
+    <div class="step-pill back" data-step="3"><span>Tahap 4</span>Loss &amp; Backpropagation</div>
+  </div>
+
+  <div class="stage">
+    <svg id="svg" viewBox="0 0 960 360"></svg>
+  </div>
+
+  <div class="caption" id="captionBox">
+    <div class="caption-text" id="captionText"></div>
+    <div class="nav-btns">
+      <button class="btn" id="btnPrev">◀ Prev</button>
+      <button class="btn primary" id="btnNext">Next ▶</button>
+      <button class="btn" id="btnAuto">▶ Auto</button>
+    </div>
+  </div>
+
+  <div class="hint">Gunakan tombol <strong>← / →</strong> di keyboard untuk berpindah tahap seperti slide PowerPoint.</div>
+</div>
+
+<script>
+const MODES = {
+  binary: {
+    inputs: ['URLSimilarityIndex', 'IsHTTPS', 'LineOfCode'],
+    inputSub: '50 fitur numerik & biner',
+    hiddenSub: '128 → 64 → 32 (ReLU)',
+    outputs: [{ label: 'Legitimate', prob: '99.9%', color: '#2dd4bf' }],
+    outTitle: 'OUTPUT (1 NEURON)',
+    outSub: 'Aktivasi Sigmoid (≥ 0.5)',
+    lossName: 'BCEWithLogitsLoss',
+    captions: [
+      '<strong>1. Input Data:</strong> 50 fitur URL yang sudah distandardisasi (seperti <em>URLSimilarityIndex, IsHTTPS, LineOfCode</em>) masuk ke jaringan.',
+      '<strong>2. Hidden Layer + Aktivasi (ReLU):</strong> Setiap neuron menghitung <code>z = W·x + b</code> lalu disaring <strong>ReLU</strong> agar mampu mempelajari pola non-linear.',
+      '<strong>3. Output &amp; Prediksi:</strong> 1 neuron output diubah oleh <strong>Sigmoid</strong> menjadi probabilitas 0–1. Hasil model: <strong>Legitimate (99,9%)</strong>.',
+      '<strong>4. Loss &amp; Backpropagation:</strong> Kesalahan diukur dengan <strong>BCEWithLogitsLoss</strong>, lalu sinyal mundur (merah) memperbarui bobot lewat optimizer <strong>Adam</strong>.'
+    ]
+  },
+  multi: {
+    inputs: ['SKS Lulus Sem 2', 'Nilai Sem 2', 'UKT Lancar'],
+    inputSub: '127 fitur (OHE + Scaler)',
+    hiddenSub: '128 → 64 → 32 (LeakyReLU)',
+    outputs: [
+      { label: 'Dropout', prob: '5%', color: '#fb7185' },
+      { label: 'Enrolled', prob: '12%', color: '#fbbf24' },
+      { label: 'Graduate', prob: '83%', color: '#2dd4bf' }
+    ],
+    outTitle: 'OUTPUT (3 NEURON)',
+    outSub: 'Aktivasi Softmax (Total 100%)',
+    lossName: 'CrossEntropyLoss',
+    captions: [
+      '<strong>1. Input Data:</strong> 127 fitur mahasiswa hasil <em>One-Hot Encoding</em> &amp; <em>StandardScaler</em> (seperti SKS lulus, nilai, status UKT) masuk ke jaringan.',
+      '<strong>2. Hidden Layer + Aktivasi (LeakyReLU):</strong> Neuron menghitung <code>z = W·x + b</code> lalu disaring <strong>LeakyReLU</strong> di 3 hidden layer (128 → 64 → 32).',
+      '<strong>3. Output &amp; Prediksi:</strong> 3 neuron output diubah oleh <strong>Softmax</strong> menjadi probabilitas tiap kelas. Prediksi tertinggi: <strong>Graduate (83%)</strong>.',
+      '<strong>4. Loss &amp; Backpropagation:</strong> Kesalahan dihitung dengan <strong>CrossEntropyLoss</strong>, lalu sinyal mundur (merah) memperbaiki bobot lewat optimizer <strong>Adam</strong>.'
+    ]
+  }
+};
+
+let mode = 'binary';
+let step = 0;
+let autoTimer = null;
+
+function render() {
+  const m = MODES[mode];
+  const svg = document.getElementById('svg');
+
+  const xPos = [165, 410, 610, 815];
+  const inNodes = m.inputs.map((t, i) => ({ x: xPos[0], y: 110 + i * 75, label: t }));
+  const h1Nodes = [0, 1, 2, 3].map(i => ({ x: xPos[1], y: 80 + i * 68 }));
+  const h2Nodes = [0, 1, 2].map(i => ({ x: xPos[2], y: 112 + i * 72 }));
+  const outNodes = m.outputs.map((o, i) => {
+    const gap = m.outputs.length === 1 ? 0 : 82;
+    const startY = 184 - ((m.outputs.length - 1) * gap) / 2;
+    return { x: xPos[3], y: startY + i * gap, ...o };
+  });
+
+  let html = '';
+
+  // Column Headers
+  const cols = [
+    { x: xPos[0], t: 'INPUT LAYER', s: m.inputSub, active: step === 0 },
+    { x: (xPos[1] + xPos[2]) / 2, t: 'HIDDEN LAYERS', s: m.hiddenSub, active: step === 1 },
+    { x: xPos[3], t: m.outTitle, s: m.outSub, active: step === 2 || step === 3 }
+  ];
+  cols.forEach(c => {
+    html += `
+      <text x="${c.x}" y="30" text-anchor="middle" fill="${c.active ? '#38bdf8' : '#64748b'}" font-size="13" font-weight="800" letter-spacing="0.8">${c.t}</text>
+      <text x="${c.x}" y="47" text-anchor="middle" fill="#94a3b8" font-size="11">${c.s}</text>
+    `;
+  });
+
+  // Edges
+  function drawEdges(from, to, fwdActive) {
+    const isBack = step === 3;
+    from.forEach(a => {
+      to.forEach(b => {
+        const stroke = isBack ? '#fb7185' : (fwdActive ? '#2dd4bf' : '#475569');
+        const op = isBack ? 0.78 : (fwdActive ? 0.85 : 0.25);
+        const w = isBack || fwdActive ? 2.4 : 1.3;
+        const cls = isBack ? 'flow-bwd' : (fwdActive ? 'flow-fwd' : '');
+        html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${w}" stroke-opacity="${op}" class="${cls}" />`;
+      });
+    });
+  }
+
+  drawEdges(inNodes, h1Nodes, step === 1);
+  drawEdges(h1Nodes, h2Nodes, step === 1);
+  drawEdges(h2Nodes, outNodes, step === 2);
+
+  // Input Nodes (pills)
+  inNodes.forEach(n => {
+    const hi = step === 0;
+    html += `
+      <rect x="${n.x - 108}" y="${n.y - 20}" width="132" height="40" rx="10" fill="${hi ? '#0f2f4c' : '#162235'}" stroke="${hi ? '#38bdf8' : '#334155'}" stroke-width="${hi ? 2.5 : 1.5}" />
+      <text x="${n.x - 42}" y="${n.y + 4}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">${n.label}</text>
+      <circle cx="${n.x + 24}" cy="${n.y}" r="7" fill="${hi ? '#38bdf8' : '#475569'}" />
+    `;
+  });
+
+  // Hidden Nodes
+  [...h1Nodes, ...h2Nodes].forEach((n, idx) => {
+    const hi = step === 1;
+    const isBack = step === 3;
+    const dead = idx === 2 && mode === 'binary' && step >= 1;
+    const stroke = isBack ? '#fb7185' : (dead ? '#475569' : (hi ? '#2dd4bf' : '#334155'));
+    const fill = dead ? '#1e293b' : (hi ? '#0f3b3b' : '#162235');
+    html += `
+      <circle cx="${n.x}" cy="${n.y}" r="22" fill="${fill}" stroke="${stroke}" stroke-width="${hi || isBack ? 3 : 2}" />
+      <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${dead ? '#64748b' : '#e2e8f0'}" font-size="11" font-weight="700">${dead ? '0' : 'f(z)'}</text>
+    `;
+  });
+
+  // Output Nodes
+  outNodes.forEach(n => {
+    const hi = step === 2;
+    const isBack = step === 3;
+    html += `
+      <circle cx="${n.x}" cy="${n.y}" r="30" fill="${hi ? '#1b2b48' : '#162235'}" stroke="${isBack ? '#fb7185' : (hi ? n.color : '#475569')}" stroke-width="${hi || isBack ? 3.5 : 2}" />
+      <text x="${n.x}" y="${n.y - 2}" text-anchor="middle" fill="${hi ? n.color : '#f8fafc'}" font-size="13" font-weight="800">${step >= 2 ? n.prob : 'ŷ'}</text>
+      <text x="${n.x}" y="${n.y + 13}" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-weight="600">${n.label}</text>
+    `;
+  });
+
+  // Backprop badge at bottom when step === 3
+  if (step === 3) {
+    html += `
+      <rect x="330" y="315" width="300" height="32" rx="16" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="1.5" />
+      <text x="480" y="335" text-anchor="middle" fill="#fecdd3" font-size="12.5" font-weight="700">◀── Backpropagation (${m.lossName}) ──</text>
+    `;
+  } else {
+    html += `
+      <rect x="360" y="315" width="240" height="32" rx="16" fill="rgba(45,212,191,0.12)" stroke="#2dd4bf" stroke-width="1.5" />
+      <text x="480" y="335" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-weight="700">── Forward Propagation ──▶</text>
+    `;
+  }
+
+  svg.innerHTML = html;
+
+  // Update caption & pills
+  const capBox = document.getElementById('captionBox');
+  capBox.className = 'caption' + (step === 3 ? ' back' : '');
+  document.getElementById('captionText').innerHTML = m.captions[step];
+
+  document.querySelectorAll('.step-pill').forEach(el => {
+    el.classList.toggle('active', parseInt(el.dataset.step, 10) === step);
+  });
+}
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    step = 0;
+    render();
+  });
+});
+
+document.querySelectorAll('.step-pill').forEach(el => {
+  el.addEventListener('click', () => { step = parseInt(el.dataset.step, 10); render(); });
+});
+
+document.getElementById('btnNext').onclick = () => { step = (step + 1) % 4; render(); };
+document.getElementById('btnPrev').onclick = () => { step = (step + 3) % 4; render(); };
+
+document.getElementById('btnAuto').onclick = (e) => {
+  if (autoTimer) {
+    clearInterval(autoTimer); autoTimer = null; e.target.textContent = '▶ Auto';
+  } else {
+    e.target.textContent = '⏸ Stop';
+    autoTimer = setInterval(() => { step = (step + 1) % 4; render(); }, 2500);
+  }
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') { step = (step + 1) % 4; render(); }
+  if (e.key === 'ArrowLeft') { step = (step + 3) % 4; render(); }
+});
+
+render();
+</script>
+</body>
+</html>
