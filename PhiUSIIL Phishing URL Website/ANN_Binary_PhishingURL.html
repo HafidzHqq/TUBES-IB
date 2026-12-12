@@ -7793,7 +7793,20 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
+<!-- End of mermaid configuration -->
+<style>
+  @media print {
+    @page { margin: 1.8cm 1.6cm; }
+    body { font-size: 10.5pt; }
+    pre, code { white-space: pre-wrap !important; word-break: break-word !important; }
+    img, table, .jp-OutputArea-output { page-break-inside: avoid; break-inside: avoid; }
+    h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+  }
+  body { max-width: 1020px; margin: 0 auto !important; padding: 20px 28px !important; }
+  table.dataframe { font-size: 0.88em; border-collapse: collapse; }
+</style>
+
+</head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e6de09c1">
@@ -7802,17 +7815,51 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Klasifikasi-Binary-Class-dengan-Artificial-Neural-Network-(ANN)">Klasifikasi Binary-Class dengan Artificial Neural Network (ANN)<a class="anchor-link" href="#Klasifikasi-Binary-Class-dengan-Artificial-Neural-Network-(ANN)">¶</a></h1><h2 id="Dataset:-PhiUSIIL-Phishing-URL-Website">Dataset: PhiUSIIL Phishing URL Website<a class="anchor-link" href="#Dataset:-PhiUSIIL-Phishing-URL-Website">¶</a></h2><p><strong>Tugas Besar Inteligensi Buatan 2026</strong></p>
-<p>Tujuan: membangun dan mengevaluasi model <strong>Artificial Neural Network (ANN)</strong> untuk klasifikasi biner deteksi situs <strong>Phishing (<code>0</code>)</strong> vs <strong>Legitimate (<code>1</code>)</strong> berdasarkan karakteristik struktur URL dan elemen halaman web.</p>
-<p>Alur notebook:</p>
+<h1 id="Bagian-2:-Klasifikasi-Binary-Class-dengan-Artificial-Neural-Network-(ANN)">Bagian 2: Klasifikasi Binary-Class dengan Artificial Neural Network (ANN)<a class="anchor-link" href="#Bagian-2:-Klasifikasi-Binary-Class-dengan-Artificial-Neural-Network-(ANN)">¶</a></h1><h2 id="Dataset:-PhiUSIIL-Phishing-URL-Website">Dataset: PhiUSIIL Phishing URL Website<a class="anchor-link" href="#Dataset:-PhiUSIIL-Phishing-URL-Website">¶</a></h2><p><strong>Mata Kuliah:</strong> Inteligensi Buatan — Tugas Besar (UAS) Semester Ganjil 2026/2027<br/>
+<strong>Institusi:</strong> Program Studi Teknik Informatika, Fakultas Teknologi Industri, Institut Teknologi Sumatera<br/>
+<strong>Dosen Pengampu:</strong> Rahman Indra Kesuma, S.Kom., M.Cs. &amp; Andika Setiawan, S.Kom., M.Cs.</p>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Nama Anggota</th>
+<th>NIM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hafidz Haqiqi</td>
+<td>124140016</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Faisal H. Sinambela</td>
+<td>124140040</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Muhamad Rofik Assidiqi</td>
+<td>124140010</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Immanuel</td>
+<td>124140130</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p><strong>Tujuan:</strong> Membangun dan mengevaluasi model ANN (<em>Multilayer Perceptron</em>) untuk klasifikasi biner deteksi situs <strong>Phishing (<code>0</code>)</strong> vs <strong>Legitimate (<code>1</code>)</strong> berdasarkan karakteristik struktur URL dan elemen halaman web.</p>
+<p><strong>Alur Notebook:</strong></p>
 <ol>
-<li>Import library &amp; konfigurasi</li>
-<li>Pemahaman dataset (EDA)</li>
-<li>Pemrosesan awal dataset (preprocessing)</li>
-<li>Definisi model ANN (Binary Classification)</li>
-<li>Skema eksperimen (8 konfigurasi arsitektur &amp; hyperparameter)</li>
-<li>Hasil pelatihan (training &amp; validasi)</li>
-<li>Hasil pengujian (testing) pada data uji</li>
+<li>Import Library &amp; Konfigurasi</li>
+<li>Pemahaman Dataset (EDA)</li>
+<li>Pemrosesan Awal Dataset (Preprocessing)</li>
+<li>Definisi Model ANN (Binary-Class)</li>
+<li>Skema Eksperimen (<code>E1</code>–<code>E8</code>)</li>
+<li>Hasil Pelatihan Model ANN (Training &amp; Validasi)</li>
+<li>Hasil Pengujian Model ANN (Data Test)</li>
 <li>Kesimpulan</li>
 </ol>
 </div>
@@ -9032,6 +9079,22 @@ E8 E6 + pos_weight     | Val Acc 0.99997 | Val F1 0.99998 | Val AUC 1.00000 | Ep
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=134fcd76">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Pembahasan hasil pelatihan:</strong></p>
+<ul>
+<li>Seluruh 8 konfigurasi eksperimen mencapai konvergensi sangat cepat dengan performa validasi di atas <code>0.9997</code> dan <code>ROC-AUC = 1.00000</code>.</li>
+<li>Peningkatan kedalaman dari 1 hidden layer (<code>E1</code>, epoch 25) ke 3 hidden layer (<code>E3</code>, epoch 17) mempercepat konvergensi sekaligus meningkatkan <em>Validation F1</em> dari <code>0.99980</code> menjadi <code>0.99998</code>.</li>
+<li>Variasi <code>LeakyReLU</code> (<code>E5</code>), <code>SGD momentum</code> (<code>E7</code>), dan <code>pos_weight</code> (<code>E8</code>) memperoleh skor validasi setara, namun <strong><code>E3</code> (<code>(128, 64, 32)</code>, <code>ReLU</code>, <code>Adam lr=0.001</code>)</strong> dipilih sebagai model terbaik karena arsitekturnya lebih ringkas dan memiliki waktu pelatihan paling cepat (<code>59,4</code> detik).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=580cdf19">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9506,6 +9569,22 @@ Legitimate (1)    0.99980   1.00000   0.99990     20228
 </table>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=286526b3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Analisis hasil pengujian:</strong></p>
+<ul>
+<li>Pada <strong>35.370 URL uji</strong>, model terbaik <code>E3</code> mencapai <strong>Accuracy <code>0.99989</code></strong>, <strong>Precision <code>0.99980</code></strong>, <strong>Recall <code>1.00000</code></strong>, <strong>F1-score <code>0.99990</code></strong>, dan <strong>ROC-AUC <code>1.00000</code></strong>.</li>
+<li>Berdasarkan <em>confusion matrix</em>, hanya terdapat <strong>4 kesalahan klasifikasi dari 35.370 URL</strong> (4 URL phishing lolos terprediksi sebagai legitimate, dan 0 URL legitimate salah diblokir).</li>
+<li>Performa sangat tinggi ini menunjukkan bahwa 50 fitur struktur URL dan konten halaman web pada dataset PhiUSIIL memiliki daya pisah (<em>separability</em>) yang sangat kuat bagi arsitektur ANN.</li>
+</ul>
 </div>
 </div>
 </div>
