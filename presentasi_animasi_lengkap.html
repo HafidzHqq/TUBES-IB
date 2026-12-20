@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Animasi Interaktif Lengkap — Presentasi & Tanya Jawab Tubes AI (ANN) 2026</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --bg2: #0d1527;
+    --card: #131f38;
+    --card2: #182745;
+    --border: #25385e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --teal: #2dd4bf;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --coral: #fb7185;
+    --green: #4ade80;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* Layout */
+  .app {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    min-height: 100vh;
+    transition: grid-template-columns .25s ease;
+  }
+  .app.compact { grid-template-columns: 0px 1fr; }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transition: opacity .2s, padding .2s;
+  }
+  .app.compact .sidebar { padding: 0; opacity: 0; pointer-events: none; overflow: hidden; border: none; }
+
+  .brand {
+    padding: 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(167,139,250,0.12));
+    border: 1px solid rgba(56,189,248,0.3);
+  }
+  .brand h1 { font-size: 1rem; font-weight: 800; color: var(--cyan); letter-spacing: -0.01em; }
+  .brand p { font-size: 0.75rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+  .nav-list { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; text-align: left;
+    background: transparent; border: 1px solid transparent;
+    color: var(--muted); padding: 9px 11px; border-radius: 10px;
+    cursor: pointer; font-size: 0.83rem; font-weight: 600;
+    transition: all .18s;
+  }
+  .nav-item:hover { background: rgba(56,189,248,0.08); color: var(--text); }
+  .nav-item.active {
+    background: rgba(56,189,248,0.16);
+    border-color: rgba(56,189,248,0.45);
+    color: #fff;
+  }
+  .nav-num {
+    width: 22px; height: 22px; border-radius: 7px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card2); color: var(--cyan);
+    font-size: 0.72rem; font-weight: 800; flex-shrink: 0;
+  }
+  .nav-item.active .nav-num { background: var(--cyan); color: #06101e; }
+
+  .team-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px; font-size: 0.72rem; color: var(--muted); line-height: 1.5;
+  }
+  .team-box strong { color: var(--text); display: block; margin-bottom: 3px; font-size: 0.76rem; }
+
+  /* Main Workspace */
+  .main {
+    display: flex; flex-direction: column; min-width: 0;
+    background: radial-gradient(circle at 80% 0%, rgba(56,189,248,0.08), transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(45,212,191,0.06), transparent 45%),
+                var(--bg);
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7,13,26,0.88); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .topbar-title { font-size: 1.08rem; font-weight: 800; }
+  .topbar-badge {
+    font-size: 0.73rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(45,212,191,0.14); color: var(--teal); border: 1px solid rgba(45,212,191,0.35);
+  }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+  .progress-bar { height: 3px; background: var(--card); width: 100%; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--teal), var(--violet)); transition: width .3s ease; }
+
+  .content { padding: 22px 26px 40px; max-width: 1240px; width: 100%; margin: 0 auto; }
+
+  /* Sections */
+  .module { display: none; animation: fadeIn .32s ease; }
+  .module.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Reusable UI */
+  .hero-note {
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(45,212,191,0.08));
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 14px; padding: 14px 18px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .hero-note p { font-size: 0.9rem; color: #dbeafe; line-height: 1.5; max-width: 820px; }
+  .hero-note strong { color: var(--amber); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 980px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  }
+  .card h2 { font-size: 1.02rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .card h3 { font-size: 0.9rem; font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+  .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--card2); color: var(--text);
+    padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; transition: all .16s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .btn.primary { background: var(--cyan); color: #051120; border-color: var(--cyan); }
+  .btn.teal { background: var(--teal); color: #051618; border-color: var(--teal); }
+  .btn.coral { background: rgba(251,113,133,0.18); color: #fecdd3; border-color: var(--coral); }
+  .btn.active { background: var(--cyan); color: #051120; border-color: var(--cyan); }
+
+  .pill-group {
+    display: inline-flex; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 11px; padding: 4px; gap: 4px; flex-wrap: wrap;
+  }
+  .pill-group .btn { border: none; background: transparent; color: var(--muted); padding: 7px 13px; border-radius: 8px; transform: none; }
+  .pill-group .btn.active { background: var(--cyan); color: #06101e; }
+  .pill-group .btn.active-coral { background: var(--coral); color: #1b060b; }
+  .pill-group .btn.active-teal { background: var(--teal); color: #051618; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  }
+  .kpi .k-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi .k-val { font-size: 1.35rem; font-weight: 800; margin-top: 3px; color: var(--cyan); }
+  .kpi .k-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  .stage-box {
+    background: radial-gradient(circle at 50% 45%, #13223e 0%, #09101f 100%);
+    border: 1px solid var(--border); border-radius: 14px; padding: 10px;
+    position: relative; overflow: hidden;
+  }
+  svg.vis { width: 100%; display: block; }
+  canvas.vis { width: 100%; display: block; border-radius: 10px; }
+
+  /* Bar Chart */
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 68px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.81rem; }
+  .bar-track { height: 14px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); position: relative; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width .65s cubic-bezier(.22,1,.36,1); }
+
+  /* Sliders */
+  .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 0.82rem; }
+  .slider-row input[type=range] { flex: 1; accent-color: var(--cyan); cursor: pointer; }
+  .val-chip {
+    min-width: 52px; text-align: center; font-family: ui-monospace, monospace; font-weight: 700;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 3px 7px; color: var(--amber);
+  }
+
+  /* Caption / Talking Script Box */
+  .speak-box {
+    margin-top: 14px; background: rgba(13,21,39,0.9);
+    border-left: 4px solid var(--teal); border-radius: 10px;
+    padding: 12px 16px; font-size: 0.86rem; line-height: 1.55; color: #e2e8f0;
+  }
+  .speak-box.warn { border-left-color: var(--coral); background: rgba(251,113,133,0.08); }
+  .speak-box strong { color: var(--amber); }
+
+  /* Confusion Matrix */
+  .cm-grid { display: grid; gap: 6px; margin-top: 10px; }
+  .cm-cell {
+    border-radius: 10px; padding: 12px 8px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.08); transition: transform .18s, border-color .18s;
+    cursor: pointer;
+  }
+  .cm-cell:hover { transform: scale(1.04); border-color: var(--amber); }
+  .cm-cell .big { font-size: 1.25rem; font-weight: 800; display: block; }
+  .cm-cell .pct { font-size: 0.74rem; opacity: 0.88; }
+  .cm-hdr { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-align: center; padding: 6px 4px; }
+
+  /* Q&A cards */
+  .qa-item {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 15px; margin-bottom: 10px; transition: border-color .18s;
+  }
+  .qa-item:hover { border-color: var(--cyan); }
+  .qa-q { font-weight: 800; font-size: 0.9rem; color: var(--cyan); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .qa-a { font-size: 0.84rem; color: #dbeafe; margin-top: 8px; line-height: 1.55; }
+  .qa-tags { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; align-items: center; }
+  .tag { font-size: 0.71rem; padding: 3px 8px; border-radius: 999px; background: var(--card2); color: var(--teal); border: 1px solid var(--border); font-weight: 700; }
+
+  .search-input {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 14px; border-radius: 11px; font-size: 0.88rem; margin-bottom: 12px;
+  }
+  .search-input:focus { outline: none; border-color: var(--cyan); }
+
+  /* Animations */
+  @keyframes dashFwd { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+  @keyframes dashBwd { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 32; } }
+  @keyframes pulseGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  .flow-fwd { stroke-dasharray: 8 8; animation: dashFwd .75s linear infinite; }
+  .flow-bwd { stroke-dasharray: 8 8; animation: dashBwd .75s linear infinite; }
+  .pulse { animation: pulseGlow 1.5s ease-in-out infinite; }
+
+  .kbd {
+    font-family: ui-monospace, monospace; font-size: 0.72rem;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 5px; padding: 2px 6px; color: var(--cyan);
+  }
+  code {
+    font-family: ui-monospace, monospace; background: rgba(56,189,248,0.12);
+    color: #7dd3fc; padding: 1px 6px; border-radius: 5px; font-size: 0.84em;
+  }
+  table.mini-tbl { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  table.mini-tbl th, table.mini-tbl td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left;
+  }
+  table.mini-tbl th { color: var(--cyan); font-weight: 700; background: var(--bg2); }
+  table.mini-tbl tr.highlight { background: rgba(45,212,191,0.12); }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Tubes AI — Visual Studio</h1>
+      <p>Animasi Interaktif &amp; Pendamping Tanya Jawab ANN (Multi-Class &amp; Binary-Class)</p>
+    </div>
+
+    <div class="nav-list" id="navList"></div>
+
+    <div class="team-box">
+      <strong>Anggota Kelompok (ITERA)</strong>
+      • Hafidz Haqiqi (124140016)<br>
+      • Faisal H. Sinambela (124140040)<br>
+      • Muhamad Rofik Assidiqi (124140010)<br>
+      • Stevan Immanuel Simbolon (124140130)
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn" id="toggleSidebar" title="Sembunyikan/Tampilkan Menu (F)">☰ Menu</button>
+        <span class="topbar-title" id="topTitle">Modul 1</span>
+        <span class="topbar-badge" id="topBadge">1 / 9</span>
+      </div>
+      <div class="topbar-right">
+        <span style="font-size:0.75rem;color:var(--muted);">Pintasan: <span class="kbd">←</span> <span class="kbd">→</span> atau <span class="kbd">1–9</span></span>
+        <button class="btn" id="prevMod">◀ Prev</button>
+        <button class="btn primary" id="nextMod">Next ▶</button>
+      </div>
+    </header>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:11%"></div></div>
+
+    <main class="content">
+
+      <!-- ==================== MODUL 1: EDA & DATASET ==================== -->
+      <section class="module active" id="mod-0">
+        <div class="hero-note">
+          <p><strong>Modul 1 — Pemahaman Dataset (EDA):</strong> Membandingkan dua kasus klasifikasi yang kontras: <strong>Student Dropout</strong> (4.424 mahasiswa, 3 kelas <em>imbalanced</em>) vs <strong>PhiUSIIL Phishing</strong> (235.795 URL, 2 kelas relatif seimbang). Keduanya bersih (0 missing value, 0 duplikat).</p>
+          <button class="btn teal" id="btnReplayEda">↻ Putar Animasi Grafik</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Student Dropout Card -->
+          <div class="card">
+            <h2>🎓 Multi-Class: Student Dropout &amp; Academic Success</h2>
+            <p class="sub">UCI ML Repository (Realinho dkk., 2021) · 4.424 data · 36 fitur awal · 3 kelas <strong>tidak seimbang</strong></p>
+            <div class="kpi-row">
+              <div class="kpi"><div class="k-label">Sampel</div><div class="k-val">4.424</div><div class="k-sub">0 missing / duplikat</div></div>
+              <div class="kpi"><div class="k-label">Fitur Awal → ANN</div><div class="k-val">36 → 127</div><div class="k-sub">OHE + StandardScaler</div></div>
+              <div class="kpi"><div class="k-label">Kelas Terkecil</div><div class="k-val" style="color:var(--amber)">17,95%</div><div class="k-sub">Enrolled (794 org)</div></div>
+            </div>
+            <h3>Distribusi 3 Kelas Target</h3>
+            <div id="edaMultiBars"></div>
+
+            <div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <strong style="font-size:0.84rem;color:var(--amber);">💡 Demo Kenapa Accuracy Saja Menipu:</strong>
+                <button class="btn coral" id="btnLazyModel">Simulasi "Model Malas" (Tebak Graduate Terus)</button>
+              </div>
+              <div id="lazyModelOut" style="font-size:0.82rem;color:var(--muted);line-height:1.5;">
+                Klik tombol di atas untuk melihat bukti mengapa <strong>Macro F1-Score</strong> wajib dipakai pada dataset tidak seimbang!
+              </div>
+            </div>
+          </div>
+
+          <!-- PhiUSIIL Card -->
+          <div class="card">
+            <h2>🛡️ Binary-Class: PhiUSIIL Phishing URL Website</h2>
+            <p class="sub">UCI ML Repository (Prasad &amp; Chandra, 2024) · 235.795 URL · 55 atribut · 2 kelas <strong>relatif seimbang</strong></p>
+            <div class="kpi-row">
+              <div class="kpi"><div class="k-label">Sampel URL</div><div class="k-val" style="color:var(--teal)">235.795</div><div class="k-sub">0 missing / duplikat</div></div>
+              <div class="kpi"><div class="k-label">Fitur Awal → ANN</div><div class="k-val" style="color:var(--teal)">55 → 50</div><div class="k-sub">Buang 5 kolom teks/ID</div></div>
+              <div class="kpi"><div class="k-label">Rasio Kelas</div><div class="k-val" style="color:var(--green)">57 : 43</div><div class="k-sub">Relatif seimbang</div></div>
+            </div>
+            <h3>Distribusi 2 Kelas Target</h3>
+            <div id="edaBinBars"></div>
+
+            <h3 style="margin-top:16px;">Top Fitur Paling Berpengaruh (Korelasi ke Target)</h3>
+            <div class="pill-group" style="margin-bottom:10px;">
+              <button class="btn active" id="corrTabMulti">Student Dropout</button>
+              <button class="btn" id="corrTabBin">PhiUSIIL Phishing</button>
+            </div>
+            <div id="edaCorrBars"></div>
+          </div>
+        </div>
+
+        <div class="speak-box">
+          <strong>🎙️ Poin Siap Jawab Dosen:</strong> "Kedua dataset kami pilih karena sangat kontras: Student Dropout kecil dan tidak seimbang (Enrolled hanya 18%) sehingga harus dinilai dengan <strong>Macro F1-Score</strong>; sedangkan PhiUSIIL 53x lebih besar dan fiturnya teknis (URL &amp; struktur HTML) yang sangat diskriminatif."
+        </div>
+      </section>
+
+      <!-- ==================== MODUL 2: PREPROCESSING & DATA LEAKAGE ==================== -->
+      <section class="module" id="mod-1">
+        <div class="hero-note">
+          <p><strong>Modul 2 — Pipeline Preprocessing &amp; Pencegahan Data Leakage:</strong> Lihat animasi aliran data dari mentah → <strong>Stratified Split 70/15/15</strong> → Encoding/Seleksi → <strong>StandardScaler</strong>, serta perbandingan visual antara cara <strong>BENAR</strong> vs <strong>SALAH (Data Leakage)</strong>.</p>
+          <div class="pill-group">
+            <button class="btn active" id="prepMultiBtn">Student Dropout (36 → 127)</button>
+            <button class="btn" id="prepBinBtn">PhiUSIIL (55 → 50)</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h2>🔄 Animasi Alur Preprocessing &amp; Uji Data Leakage</h2>
+              <p class="sub" style="margin-bottom:0;">Bandingkan bagaimana <code>StandardScaler.fit()</code> seharusnya hanya dijalankan pada data <strong>Train</strong> setelah split.</p>
+            </div>
+            <div class="pill-group">
+              <button class="btn active-teal" id="leakSafeBtn">✅ Mode BENAR (Bebas Leakage)</button>
+              <button class="btn" id="leakBadBtn">⚠️ Mode SALAH (Data Leakage!)</button>
+            </div>
+          </div>
+          <div class="stage-box">
+            <svg id="svgPrep" class="vis" viewBox="0 0 1000 320"></svg>
+          </div>
+          <div class="speak-box" id="prepCaption"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>🧩 Animasi One-Hot Encoding (Kenapa Kode Jurusan Tidak Dipakai Langsung?)</h2>
+            <p class="sub">Klik contoh jurusan di bawah untuk melihat transformasi kode nominal menjadi vektor biner independen (+ penggabungan kategori langka &lt; 10 data).</p>
+            <div class="pill-group" style="margin-bottom:12px;" id="oheBtns">
+              <button class="btn active" data-course="0">Course = 171 (Biofuel)</button>
+              <button class="btn" data-course="1">Course = 9254 (Tourism)</button>
+              <button class="btn" data-course="2">Course = 9773 (Nursing)</button>
+              <button class="btn" data-course="3">Course = 33 (Langka &lt;10)</button>
+            </div>
+            <div class="stage-box">
+              <svg id="svgOhe" class="vis" viewBox="0 0 500 175"></svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>📊 Proporsi Stratified Split 70% / 15% / 15%</h2>
+            <p class="sub">Proporsi kelas dijaga identik di setiap partisi menggunakan <code>stratify=y</code>.</p>
+            <table class="mini-tbl" id="splitTable"></table>
+            <div class="speak-box" style="margin-top:12px;">
+              <strong>Kenapa 3 partisi (bukan Train/Test saja)?</strong> Train (70%) untuk update bobot, <strong>Validation (15%)</strong> untuk early stopping &amp; memilih model terbaik, dan <strong>Test (15%)</strong> dikunci agar evaluasi akhir jujur tanpa bias!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL 3: NEURON & FUNGSI AKTIVASI ==================== -->
+      <section class="module" id="mod-2">
+        <div class="hero-note">
+          <p><strong>Modul 3 — Anatomi 1 Neuron &amp; Fungsi Aktivasi:</strong> Geser slider input, bobot, dan bias secara <em>real-time</em> untuk melihat cara kerja <code>z = w₁x₁ + w₂x₂ + b</code> dan membandingkan <strong>ReLU</strong>, <strong>LeakyReLU</strong>, serta <strong>Tanh</strong> (termasuk fenomena <em>Dying ReLU</em>!).</p>
+          <div class="pill-group" id="actSelect">
+            <button class="btn active" data-act="relu">ReLU</button>
+            <button class="btn" data-act="leaky">LeakyReLU (E5)</button>
+            <button class="btn" data-act="tanh">Tanh (E4)</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>⚡ Simulator Interaktif Satu Neuron</h2>
+            <p class="sub">Coba atur bobot/bias hingga <code>z &lt; 0</code> lalu bandingkan ReLU vs LeakyReLU!</p>
+            <div class="slider-row"><span>Input x₁ (Nilai Sem 2)</span><input type="range" id="slX1" min="-3" max="3" step="0.1" value="1.2"><span class="val-chip" id="vX1">1.2</span></div>
+            <div class="slider-row"><span>Bobot w₁</span><input type="range" id="slW1" min="-2" max="2" step="0.1" value="0.8"><span class="val-chip" id="vW1">0.8</span></div>
+            <div class="slider-row"><span>Input x₂ (SKS Lulus)</span><input type="range" id="slX2" min="-3" max="3" step="0.1" value="-1.5"><span class="val-chip" id="vX2">-1.5</span></div>
+            <div class="slider-row"><span>Bobot w₂</span><input type="range" id="slW2" min="-2" max="2" step="0.1" value="0.9"><span class="val-chip" id="vW2">0.9</span></div>
+            <div class="slider-row"><span>Bias b</span><input type="range" id="slB" min="-2" max="2" step="0.1" value="-0.3"><span class="val-chip" id="vB">-0.3</span></div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+              <button class="btn coral" id="btnTriggerDead">☠️ Coba Kasus z Negatif (Dying ReLU)</button>
+              <button class="btn teal" id="btnTriggerPos">✨ Coba Kasus z Positif</button>
+            </div>
+            <div class="stage-box" style="margin-top:12px;">
+              <svg id="svgNeuron" class="vis" viewBox="0 0 520 200"></svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>📈 Kurva Fungsi Aktivasi &amp; Gradien (Live)</h2>
+            <p class="sub" id="actFormula">Formula: f(z) = max(0, z)</p>
+            <div class="stage-box">
+              <svg id="svgActGraph" class="vis" viewBox="0 0 500 280"></svg>
+            </div>
+            <div class="kpi-row" style="margin-top:12px;margin-bottom:0;">
+              <div class="kpi"><div class="k-label">Pra-Aktivasi (z)</div><div class="k-val" id="outZ">0.00</div></div>
+              <div class="kpi"><div class="k-label">Output a = f(z)</div><div class="k-val" id="outA" style="color:var(--teal)">0.00</div></div>
+              <div class="kpi"><div class="k-label">Gradien f'(z)</div><div class="k-val" id="outGrad" style="color:var(--amber)">0.00</div></div>
+            </div>
+            <div class="speak-box" id="actExplain" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL 4: FULL MLP FORWARD & BACKPROP ==================== -->
+      <section class="module" id="mod-3">
+        <div class="hero-note">
+          <p><strong>Modul 4 — Full Animasi MLP (Forward Propagation, Output Softmax/Sigmoid, Loss &amp; Backpropagation):</strong> Ilustrasi lengkap aliran sinyal 3 hidden layer <code>128 → 64 → 32</code> pada kedua kasus klasifikasi.</p>
+          <div class="pill-group">
+            <button class="btn active" id="mlpBinBtn">Binary-Class (PhiUSIIL · 1 Output)</button>
+            <button class="btn" id="mlpMultiBtn">Multi-Class (Dropout · 3 Output)</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <div class="pill-group" id="mlpStageBtns">
+              <button class="btn active" data-st="0">1. Input Layer</button>
+              <button class="btn" data-st="1">2. Hidden (128→64→32)</button>
+              <button class="btn" data-st="2">3. Output &amp; Probabilitas</button>
+              <button class="btn" data-st="3">4. Hitung Loss</button>
+              <button class="btn" data-st="4">5. Backprop &amp; Update Adam</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn teal" id="mlpAutoBtn">▶ Auto Play</button>
+            </div>
+          </div>
+          <div class="stage-box">
+            <svg id="svgMlp" class="vis" viewBox="0 0 1000 365"></svg>
+          </div>
+          <div class="speak-box" id="mlpCaption"></div>
+        </div>
+
+        <div class="card">
+          <h2>🎛️ Simulator Live: Logit → Softmax (Multi-Class) vs Sigmoid (Binary-Class)</h2>
+          <p class="sub">Geser nilai <strong>logit mentah</strong> (keluaran Linear terakhir sebelum loss) untuk menunjukkan secara langsung perbedaan Softmax dan Sigmoid!</p>
+          <div class="grid-2">
+            <div style="background:var(--bg2);padding:14px;border-radius:12px;border:1px solid var(--border);">
+              <h3>Multi-Class: Softmax (Total Probabilitas Selalu = 100%)</h3>
+              <div class="slider-row"><span>Logit Dropout</span><input type="range" id="lgDrop" min="-4" max="5" step="0.1" value="-0.8"><span class="val-chip" id="vLgDrop">-0.8</span></div>
+              <div class="slider-row"><span>Logit Enrolled</span><input type="range" id="lgEnr" min="-4" max="5" step="0.1" value="0.2"><span class="val-chip" id="vLgEnr">0.2</span></div>
+              <div class="slider-row"><span>Logit Graduate</span><input type="range" id="lgGrad" min="-4" max="5" step="0.1" value="2.3"><span class="val-chip" id="vLgGrad">2.3</span></div>
+              <div id="softmaxBars" style="margin-top:10px;"></div>
+            </div>
+            <div style="background:var(--bg2);padding:14px;border-radius:12px;border:1px solid var(--border);">
+              <h3>Binary-Class: Sigmoid σ(z) = 1 / (1 + e⁻ᶻ)</h3>
+              <div class="slider-row"><span>Logit Tunggal (z)</span><input type="range" id="lgBin" min="-6" max="6" step="0.1" value="3.5"><span class="val-chip" id="vLgBin">3.5</span></div>
+              <div id="sigmoidOut" style="margin-top:10px;"></div>
+              <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;line-height:1.45;">
+                Di PyTorch, <code>CrossEntropyLoss</code> &amp; <code>BCEWithLogitsLoss</code> menerima <strong>logit mentah</strong> langsung (tanpa layer Softmax/Sigmoid di <code>forward()</code>) agar stabil secara numerik!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL 5: OPTIMIZER & LEARNING RATE ==================== -->
+      <section class="module" id="mod-4">
+        <div class="hero-note">
+          <p><strong>Modul 5 — Arena Balap Optimizer &amp; Learning Rate:</strong> Animasi kontur <em>Loss Landscape</em> membandingkan mengapa <strong>Adam (lr=0,001)</strong> menang cepat di epoch 6–17, sementara <strong>SGD Momentum (E8)</strong> berosilasi dan <strong>Adam lr=0,0001 (E9)</strong> butuh 58 epoch!</p>
+          <div style="display:flex;gap:8px;">
+            <button class="btn primary" id="optPlayBtn">▶ Mulai / Jeda Balapan</button>
+            <button class="btn" id="optResetBtn">↺ Reset Posisi</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>🏁 Simulasi Kontur Loss Landscape (Live Canvas)</h2>
+            <p class="sub">Titik bintang kuning ★ adalah <strong>Minimum Global (Loss Terendah)</strong>. Amati jalur penurunan gradien ketiga konfigurasi!</p>
+            <div class="stage-box" style="padding:6px;">
+              <canvas id="optCanvas" class="vis" width="540" height="360"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>📊 Statistik Real-Time &amp; Hasil Eksperimen Nyata</h2>
+            <p class="sub">Perbandingan kecepatan konvergensi pada dataset Student Dropout:</p>
+            <div id="optStats"></div>
+
+            <table class="mini-tbl" style="margin-top:14px;">
+              <thead><tr><th>Eksperimen</th><th>Optimizer &amp; LR</th><th>Val F1</th><th>Best Epoch</th></tr></thead>
+              <tbody>
+                <tr class="highlight"><td><strong>E5 (Terbaik)</strong></td><td>Adam, lr = 0,001</td><td><strong>0,712</strong></td><td><strong>~6</strong></td></tr>
+                <tr><td>E7 (Reg)</td><td>Adam, lr = 0,001</td><td>0,699</td><td>~8</td></tr>
+                <tr><td>E8</td><td>SGD + Momentum 0,9 (lr=0,01)</td><td>0,690</td><td>~15</td></tr>
+                <tr><td>E9</td><td>Adam, lr = 0,0001 (10x kecil)</td><td>0,698</td><td><strong>~58 (7x lama!)</strong></td></tr>
+              </tbody>
+            </table>
+
+            <div class="speak-box">
+              <strong>🎙️ Poin Siap Jawab Dosen:</strong> "Adam menghitung <em>learning rate adaptif</em> untuk setiap bobot (menggabungkan momentum &amp; variansi gradien), sehingga fitur jarang dari One-Hot Encoding tetap cepat belajar. Mengecilkan LR ke <code>1e-4</code> hanya memperlambat konvergensi hingga 58 epoch tanpa menaikkan akurasi."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL 6: OVERFITTING, EARLY STOPPING & REGULARISASI ==================== -->
+      <section class="module" id="mod-5">
+        <div class="hero-note">
+          <p><strong>Modul 6 — Overfitting, Early Stopping &amp; Regularisasi:</strong> Lihat bagaimana <strong>Early Stopping</strong> menghentikan overfitting di <strong>Epoch 6</strong> lalu mengembalikan bobot terbaik, serta simulasi visual <strong>Dropout</strong>, <strong>BatchNorm</strong>, dan <strong>Weight Decay</strong>.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <h2>🛑 Animasi Early Stopping (Kurva Loss E5)</h2>
+              <div style="display:flex;gap:6px;">
+                <button class="btn primary" id="esPlayBtn">▶ Putar Epoch</button>
+                <button class="btn" id="esResetBtn">↺ Reset</button>
+              </div>
+            </div>
+            <p class="sub">Amati Val Loss mencapai dasar di <strong>Epoch 6</strong>, lalu naik (Zona Overfitting), counter <code>patience</code> berjalan sampai 25, lalu bobot dikembalikan!</p>
+            <div class="stage-box">
+              <canvas id="esCanvas" class="vis" width="540" height="295"></canvas>
+            </div>
+            <div class="kpi-row" style="margin-top:10px;margin-bottom:0;">
+              <div class="kpi"><div class="k-label">Epoch Saat Ini</div><div class="k-val" id="esEpoch">1</div></div>
+              <div class="kpi"><div class="k-label">Best Epoch</div><div class="k-val" id="esBest" style="color:var(--teal)">1</div></div>
+              <div class="kpi"><div class="k-label">Patience Wait</div><div class="k-val" id="esWait" style="color:var(--amber)">0 / 25</div></div>
+              <div class="kpi"><div class="k-label">Status</div><div class="k-val" id="esState" style="font-size:0.9rem;color:var(--green)">Siap</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>🛡️ Lab Visual Regularisasi (Dropout, BatchNorm, Weight Decay)</h2>
+            <p class="sub">Aktifkan tiap teknik untuk melihat efek langsungnya pada jaringan saraf:</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <button class="btn" id="togDropout">🎲 Dropout (p=0.3): OFF</button>
+              <button class="btn" id="togBN">⚖️ BatchNorm1d: OFF</button>
+              <button class="btn" id="togWD">📉 Weight Decay (L2): OFF</button>
+              <button class="btn teal" id="btnNextBatch">↻ Simulasi Batch Baru</button>
+            </div>
+            <div class="stage-box">
+              <svg id="svgReg" class="vis" viewBox="0 0 520 270"></svg>
+            </div>
+            <div class="speak-box" id="regExplain">
+              Klik tombol <strong>Dropout</strong>, <strong>BatchNorm</strong>, atau <strong>Weight Decay</strong> di atas untuk memperagakan cara kerjanya di depan dosen!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL 7: HASIL MULTI-CLASS ==================== -->
+      <section class="module" id="mod-6">
+        <div class="hero-note">
+          <p><strong>Modul 7 — Eksperimen &amp; Hasil Multi-Class (Student Dropout E1–E11):</strong> Bandingkan hasil validasi (3 seed) vs data test (664 mahasiswa), bedah <strong>Confusion Matrix E5</strong>, dan simulasikan <em>trade-off</em> <strong>Class Weight</strong> untuk kelas <code>Enrolled</code>.</p>
+          <div class="pill-group">
+            <button class="btn active" id="mcModeVal">📊 Validasi (Dasar Pilih E5)</button>
+            <button class="btn" id="mcModeTest">🧪 Data Test (664 Mahasiswa)</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <h2 id="mcChartTitle">Perbandingan E1–E11 pada Validation Set (Rata-rata 3 Seed)</h2>
+            <p class="sub" id="mcChartSub">Model terbaik dipilih STRICT dari <strong>Val Macro-F1 tertinggi (E5 = 0,712)</strong> sebelum menyentuh data Test.</p>
+            <div id="mcExpBars"></div>
+            <div class="speak-box" id="mcChoiceNote"></div>
+          </div>
+
+          <div class="card">
+            <h2>🎯 Confusion Matrix Interaktif — Model E5 (664 Data Test)</h2>
+            <p class="sub">Arahkan kursor atau klik tiap sel untuk penjelasan! <strong>Accuracy: 79,2% · Macro F1: 0,735</strong></p>
+            <div id="cmMultiBox"></div>
+            <div class="speak-box" id="cmMultiInfo" style="margin-top:10px;">
+              <strong>Sorotan Penting:</strong> Dari <strong>119 mahasiswa Enrolled</strong>, <strong>41 orang (34%)</strong> diprediksi Graduate dan <strong>19 orang (16%)</strong> diprediksi Dropout — membuktikan posisi Enrolled memang berada di zona tumpang tindih!
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>⚖️ Animasi Trade-off Class Weight (E5 vs E10 vs E11)</h2>
+            <p class="sub">Bobot kelas: <code>Enrolled=1,856</code>, <code>Dropout=1,038</code>, <code>Graduate=0,668</code>. Klik untuk melihat lonjakan Recall Enrolled!</p>
+            <div class="pill-group" style="margin-bottom:12px;" id="cwBtns">
+              <button class="btn active" data-cw="e5">E5 (Tanpa Class Weight)</button>
+              <button class="btn" data-cw="e10">E10 (+ Class Weight)</button>
+              <button class="btn" data-cw="e11">E11 (256-128-64 + CW)</button>
+            </div>
+            <div id="cwBars"></div>
+            <div class="stage-box" style="margin-top:12px;">
+              <svg id="svgOverlap" class="vis" viewBox="0 0 500 135"></svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>🏆 Benchmark ANN E5 vs Model Machine Learning Lain</h2>
+            <p class="sub">Semua model dilatih &amp; diuji pada 664 data test dan preprocessing yang sama persis:</p>
+            <div id="benchMultiBars"></div>
+            <div class="speak-box">
+              <strong>🎙️ Apakah 79,2% bagus?</strong> "Sangat kompetitif, Pak! Semua model (Logistic Regression, Random Forest, Gradient Boosting) mentok di 76–80%, dan <strong>ANN E5 kami mencatat Macro-F1 tertinggi (0,735)</strong>. Batas ~80% berasal dari sifat data, bukan kelemahan ANN."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL 8: HASIL BINARY-CLASS & DETEKTIF 99.99% ==================== -->
+      <section class="module" id="mod-7">
+        <div class="hero-note">
+          <p><strong>Modul 8 — Eksperimen Binary-Class (PhiUSIIL E1–E8) &amp; Investigasi Akurasi 99,989%:</strong> Menjawab pertanyaan paling kritis dari dosen — mengapa akurasi bisa nyaris 100%, padahal bebas overfitting dan bebas data leakage!</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <h2>⚡ Perbandingan Eksperimen E1–E8 (Val 35.369 URL)</h2>
+            <p class="sub">E3 `(128, 64, 32)` ReLU + Adam dipilih karena mencapai <strong>Val F1 0,99998</strong> tercepat (Epoch 17, <strong>59,4 detik</strong>).</p>
+            <table class="mini-tbl" id="binExpTable"></table>
+          </div>
+
+          <div class="card">
+            <h2>🎯 Confusion Matrix (35.370 URL) &amp; Animasi ROC Curve</h2>
+            <p class="sub">Hanya <strong>4 kesalahan</strong> dari 35.370 URL! 0 situs asli yang salah diblokir, 4 phishing lolos.</p>
+            <div class="grid-2" style="gap:10px;">
+              <div id="cmBinBox"></div>
+              <div class="stage-box" style="padding:6px;">
+                <svg id="svgRoc" class="vis" viewBox="0 0 240 210"></svg>
+              </div>
+            </div>
+            <div style="text-align:right;margin-top:8px;">
+              <button class="btn teal" id="btnReplayRoc">↻ Putar Animasi ROC</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🕵️ Panel "Detektif 99,99%" — Bukti Keterpisahan Fitur <code>URLSimilarityIndex</code></h2>
+          <p class="sub">Geser ambang batas (<em>threshold</em>) aturan <strong>1 baris if-else</strong> di bawah ini untuk membuktikan kepada dosen mengapa akurasi sangat tinggi tanpa data leakage!</p>
+          <div class="grid-2">
+            <div>
+              <div class="slider-row">
+                <span>Aturan: <code>if URLSimilarityIndex &gt;</code></span>
+                <input type="range" id="slSimThresh" min="40" max="100" step="0.5" value="98.5">
+                <span class="val-chip" id="vSimThresh">98.5</span>
+              </div>
+              <div class="stage-box">
+                <svg id="svgSimDist" class="vis" viewBox="0 0 520 190"></svg>
+              </div>
+              <div class="kpi-row" style="margin-top:10px;margin-bottom:0;">
+                <div class="kpi"><div class="k-label">Akurasi 1 If-Else</div><div class="k-val" id="simAccOut" style="color:var(--teal)">99,63%</div></div>
+                <div class="kpi"><div class="k-label">Legitimate = 100</div><div class="k-val" style="color:var(--green)">100%</div><div class="k-sub">134.850 / 134.850</div></div>
+                <div class="kpi"><div class="k-label">Phishing = 100</div><div class="k-val" style="color:var(--coral)">0,78%</div><div class="k-sub">786 / 100.945</div></div>
+              </div>
+            </div>
+
+            <div>
+              <h3>Perbandingan Model Sederhana vs ANN pada PhiUSIIL</h3>
+              <div id="benchBinBars" style="margin-top:10px;"></div>
+              <div class="speak-box">
+                <strong>🎙️ Jawaban Jujur &amp; Ilmiah:</strong> "Decision Tree kedalaman 2 dan Logistic Regression juga mendapat <strong>99,989%</strong> — sama persis dengan ANN! Jadi angka ini <strong>sah dan bebas leakage</strong>, namun mencerminkan mudahnya keterpisahan dataset PhiUSIIL. Di dunia nyata dengan URL baru, performanya akan lebih menantang."
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODUL 9: KESIMPULAN & PANEL CEPAT Q&A ==================== -->
+      <section class="module" id="mod-8">
+        <div class="hero-note">
+          <p><strong>Modul 9 — Perbandingan Akhir, Kesimpulan &amp; Panel Cepat Tanya Jawab (Q&amp;A):</strong> Ketik kata kunci pertanyaan dosen (misal: <em>leakage, enrolled, 99, E4, softmax, dropout, early stopping</em>) untuk langsung melihat inti jawaban + tombol lompat ke animasinya!</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h2>⚖️ Ringkasan Perbandingan Kedua Kasus</h2>
+          <table class="mini-tbl" style="margin-top:8px;">
+            <thead>
+              <tr><th>Dimensi</th><th>Multi-Class (Student Dropout)</th><th>Binary-Class (PhiUSIIL Phishing)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ukuran &amp; Kelas</strong></td><td>4.424 data · 3 kelas <em>imbalanced</em> (50/32/18%)</td><td>235.795 URL · 2 kelas seimbang (57/43%)</td></tr>
+              <tr><td><strong>Dimensi Input</strong></td><td>36 → <strong>127 fitur</strong> (OHE 9 kat + Scaler)</td><td>55 → <strong>50 fitur</strong> (Drop 5 teks + Scaler)</td></tr>
+              <tr class="highlight"><td><strong>Arsitektur Terbaik</strong></td><td><strong>E5: (128, 64, 32)</strong> · LeakyReLU · Adam 1e-3</td><td><strong>E3: (128, 64, 32)</strong> · ReLU · Adam 1e-3</td></tr>
+              <tr><td><strong>Output &amp; Loss</strong></td><td>3 neuron · Softmax · <code>CrossEntropyLoss</code></td><td>1 neuron · Sigmoid · <code>BCEWithLogitsLoss</code></td></tr>
+              <tr class="highlight"><td><strong>Hasil Data Test</strong></td><td>Acc <strong>0,792</strong> · Macro-F1 <strong>0,735</strong></td><td>Acc <strong>0,99989</strong> · F1 <strong>0,99990</strong> · AUC <strong>1,0000</strong></td></tr>
+              <tr><td><strong>Temuan Utama</strong></td><td>Early stopping paling efektif; Class weight naikkan Recall Enrolled 0,50 → 0,77</td><td>Hanya 4 salah dari 35.370; akurasi tinggi karena fitur sangat diskriminatif</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>🎤 Panel Cepat Tanya Jawab UAS (Klik Tombol untuk Lompat ke Animasi!)</h2>
+          <input type="text" class="search-input" id="qaSearch" placeholder="🔍 Cari pertanyaan dosen... (contoh: leakage, 99, E4, enrolled, softmax, adam, dropout, seed, zero_grad)" />
+          <div id="qaList"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+// ===================== NAVIGATION & GLOBAL STATE =====================
+const MODULES = [
+  { id: 0, title: 'Pemahaman Dataset (EDA)', short: '1. Dataset & EDA' },
+  { id: 1, title: 'Preprocessing & Data Leakage', short: '2. Preprocessing & Leakage' },
+  { id: 2, title: 'Anatomi Neuron & Aktivasi', short: '3. Neuron & Aktivasi' },
+  { id: 3, title: 'Full MLP: Forward & Backprop', short: '4. Full MLP & Loss' },
+  { id: 4, title: 'Balap Optimizer & Learning Rate', short: '5. Optimizer & LR' },
+  { id: 5, title: 'Overfitting, Early Stopping & Reg.', short: '6. Early Stopping & Reg.' },
+  { id: 6, title: 'Hasil Multi-Class (Student Dropout)', short: '7. Hasil Multi-Class' },
+  { id: 7, title: 'Hasil Binary-Class & Detektif 99,99%', short: '8. Hasil Binary & 99,99%' },
+  { id: 8, title: 'Kesimpulan & Cheat Sheet Q&A', short: '9. Kesimpulan & Q&A' }
+];
+
+let currentMod = 0;
+
+function buildNav() {
+  const nav = document.getElementById('navList');
+  nav.innerHTML = MODULES.map((m, i) => `
+    <button class="nav-item ${i===0?'active':''}" data-mod="${i}">
+      <span class="nav-num">${i+1}</span>
+      <span>${m.short.replace(/^\d+\.\s*/, '')}</span>
+    </button>
+  `).join('');
+  nav.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => goModule(parseInt(btn.dataset.mod, 10)));
+  });
+}
+
+function goModule(idx) {
+  currentMod = (idx + MODULES.length) % MODULES.length;
+  document.querySelectorAll('.module').forEach((el, i) => el.classList.toggle('active', i === currentMod));
+  document.querySelectorAll('.nav-item').forEach((el, i) => el.classList.toggle('active', i === currentMod));
+  document.getElementById('topTitle').textContent = `Modul ${currentMod + 1} — ${MODULES[currentMod].title}`;
+  document.getElementById('topBadge').textContent = `${currentMod + 1} / ${MODULES.length}`;
+  document.getElementById('progressFill').style.width = `${((currentMod + 1) / MODULES.length) * 100}%`;
+
+  // Trigger entrance animations per module
+  if (currentMod === 0) animateEdaBars();
+  if (currentMod === 1) renderPrep();
+  if (currentMod === 2) updateNeuron();
+  if (currentMod === 3) renderMlp();
+  if (currentMod === 4) drawOptLandscape();
+  if (currentMod === 5) { drawEsCurve(); renderRegSvg(); }
+  if (currentMod === 6) { renderMcExpBars(); renderCwComparison(); renderBenchMulti(); }
+  if (currentMod === 7) { renderRoc(true); updateSimDist(); renderBenchBin(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('prevMod').onclick = () => goModule(currentMod - 1);
+document.getElementById('nextMod').onclick = () => goModule(currentMod + 1);
+document.getElementById('toggleSidebar').onclick = () => document.getElementById('app').classList.toggle('compact');
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') goModule(currentMod + 1);
+  if (e.key === 'ArrowLeft') goModule(currentMod - 1);
+  if (e.key >= '1' && e.key <= '9') goModule(parseInt(e.key, 10) - 1);
+  if (e.key.toLowerCase() === 'f') document.getElementById('app').classList.toggle('compact');
+});
+
+// ===================== MODUL 1: EDA =====================
+const EDA_MULTI = [
+  { label: 'Graduate (2.209)', pct: 49.93, color: '#2dd4bf' },
+  { label: 'Dropout (1.421)', pct: 32.12, color: '#fb7185' },
+  { label: 'Enrolled (794)', pct: 17.95, color: '#fbbf24' }
+];
+const EDA_BIN = [
+  { label: 'Legitimate (134.850)', pct: 57.19, color: '#2dd4bf' },
+  { label: 'Phishing (100.945)', pct: 42.81, color: '#fb7185' }
+];
+const CORR_DATA = {
+  multi: [
+    { label: 'SKS Lulus Sem 2', val: 62, color: '#38bdf8', txt: '+0,62' },
+    { label: 'Nilai Rata2 Sem 2', val: 57, color: '#38bdf8', txt: '+0,57' },
+    { label: 'SKS Lulus Sem 1', val: 53, color: '#2dd4bf', txt: '+0,53' },
+    { label: 'Nilai Rata2 Sem 1', val: 49, color: '#2dd4bf', txt: '+0,49' },
+    { label: 'UKT Lancar (Up to date)', val: 41, color: '#a78bfa', txt: '+0,41' },
+    { label: 'Penerima Beasiswa', val: 30, color: '#fbbf24', txt: '+0,30' }
+  ],
+  bin: [
+    { label: 'URLSimilarityIndex', val: 86, color: '#2dd4bf', txt: '+0,86' },
+    { label: 'HasSocialNet', val: 78, color: '#38bdf8', txt: '+0,78' },
+    { label: 'HasCopyrightInfo', val: 74, color: '#38bdf8', txt: '+0,74' },
+    { label: 'HasDescription', val: 69, color: '#a78bfa', txt: '+0,69' },
+    { label: 'IsHTTPS', val: 61, color: '#fbbf24', txt: '+0,61' },
+    { label: 'DomainTitleMatchScore', val: 58, color: '#4ade80', txt: '+0,58' }
+  ]
+};
+let corrTab = 'multi';
+
+function renderBars(elId, rows, zeroFirst = false) {
+  const el = document.getElementById(elId);
+  el.innerHTML = rows.map(r => `
+    <div class="bar-row">
+      <span style="color:#e2e8f0;font-weight:600;">${r.label}</span>
+      <div class="bar-track"><div class="bar-fill" data-target="${r.pct ?? r.val}" style="width:${zeroFirst?0:(r.pct ?? r.val)}%;background:${r.color};"></div></div>
+      <span style="font-family:monospace;font-weight:700;color:${r.color};text-align:right;">${r.txt ?? (r.pct.toFixed(2)+'%')}</span>
+    </div>
+  `).join('');
+  if (zeroFirst) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.target + '%');
+    }));
+  }
+}
+
+function animateEdaBars() {
+  renderBars('edaMultiBars', EDA_MULTI, true);
+  renderBars('edaBinBars', EDA_BIN, true);
+  renderBars('edaCorrBars', CORR_DATA[corrTab], true);
+}
+document.getElementById('btnReplayEda').onclick = animateEdaBars;
+document.getElementById('corrTabMulti').onclick = () => {
+  corrTab = 'multi';
+  document.getElementById('corrTabMulti').classList.add('active');
+  document.getElementById('corrTabBin').classList.remove('active');
+  renderBars('edaCorrBars', CORR_DATA.multi, true);
+};
+document.getElementById('corrTabBin').onclick = () => {
+  corrTab = 'bin';
+  document.getElementById('corrTabBin').classList.add('active');
+  document.getElementById('corrTabMulti').classList.remove('active');
+  renderBars('edaCorrBars', CORR_DATA.bin, true);
+};
+
+let lazyOn = false;
+document.getElementById('btnLazyModel').onclick = () => {
+  lazyOn = !lazyOn;
+  const out = document.getElementById('lazyModelOut');
+  if (lazyOn) {
+    out.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;">
+        <div style="padding:10px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid var(--cyan);">
+          <div style="font-size:0.72rem;color:var(--muted);">Accuracy Model Malas</div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--cyan);">49,93%</div>
+          <div style="font-size:0.74rem;color:#cbd5e1;">Terlihat lumayan padahal cuma tebak "Graduate"!</div>
+        </div>
+        <div style="padding:10px;border-radius:10px;background:rgba(251,113,133,0.14);border:1px solid var(--coral);">
+          <div style="font-size:0.72rem;color:var(--muted);">Macro F1-Score</div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--coral);">22,20%</div>
+          <div style="font-size:0.74rem;color:#fecdd3;">F1 Dropout=0, Enrolled=0, Graduate=0,666 → Rata-rata 0,222!</div>
+        </div>
+      </div>`;
+  } else {
+    out.innerHTML = 'Klik tombol di atas untuk melihat bukti mengapa <strong>Macro F1-Score</strong> wajib dipakai pada dataset tidak seimbang!';
+  }
+};
+
+// ===================== MODUL 2: PREPROCESSING & LEAKAGE =====================
+let prepDataset = 'multi';
+let prepSafe = true;
+let oheCourse = 0;
+
+function renderPrep() {
+  const isM = prepDataset === 'multi';
+  const svg = document.getElementById('svgPrep');
+  const rawLabel = isM ? '4.424 Baris · 36 Fitur' : '235.795 URL · 55 Kolom';
+  const trainN = isM ? '3.096 (70%)' : '165.056 (70%)';
+  const valN = isM ? '664 (15%)' : '35.369 (15%)';
+  const testN = isM ? '664 (15%)' : '35.370 (15%)';
+  const step3 = isM ? 'OHE 9 Kat + Scaler' : 'Drop 5 Teks + Scaler';
+  const finalDim = isM ? '127 Fitur Input' : '50 Fitur Input';
+
+  let h = '';
+  if (prepSafe) {
+    // SAFE FLOW: Raw -> Stratified Split -> Fit on Train ONLY -> Transform Val & Test
+    h += `
+      <!-- Nodes -->
+      <rect x="20" y="115" width="175" height="82" rx="14" fill="#13223e" stroke="#38bdf8" stroke-width="2.2"/>
+      <text x="107" y="145" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">1. DATA MENTAH</text>
+      <text x="107" y="167" text-anchor="middle" fill="#f1f5f9" font-size="11.5">${rawLabel}</text>
+      <text x="107" y="185" text-anchor="middle" fill="#94a3b8" font-size="10">0 Missing · 0 Duplikat</text>
+
+      <!-- Arrows to Split -->
+      <path d="M195 156 L265 65" stroke="#2dd4bf" stroke-width="2.6" fill="none" class="flow-fwd"/>
+      <path d="M195 156 L265 156" stroke="#fbbf24" stroke-width="2.6" fill="none" class="flow-fwd"/>
+      <path d="M195 156 L265 248" stroke="#a78bfa" stroke-width="2.6" fill="none" class="flow-fwd"/>
+      <rect x="198" y="138" width="60" height="22" rx="6" fill="#070d1a" stroke="#2dd4bf"/>
+      <text x="228" y="153" text-anchor="middle" fill="#2dd4bf" font-size="9.5" font-weight="800">SPLIT DULU</text>
+
+      <!-- Train / Val / Test Boxes -->
+      <rect x="268" y="30" width="165" height="66" rx="12" fill="#0f2f35" stroke="#2dd4bf" stroke-width="2"/>
+      <text x="350" y="56" text-anchor="middle" fill="#2dd4bf" font-size="12.5" font-weight="800">TRAIN (70%)</text>
+      <text x="350" y="76" text-anchor="middle" fill="#f1f5f9" font-size="11">${trainN}</text>
+
+      <rect x="268" y="123" width="165" height="66" rx="12" fill="#2b2511" stroke="#fbbf24" stroke-width="2"/>
+      <text x="350" y="149" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="800">VALIDATION (15%)</text>
+      <text x="350" y="169" text-anchor="middle" fill="#f1f5f9" font-size="11">${valN}</text>
+
+      <rect x="268" y="216" width="165" height="66" rx="12" fill="#22193c" stroke="#a78bfa" stroke-width="2"/>
+      <text x="350" y="242" text-anchor="middle" fill="#a78bfa" font-size="12.5" font-weight="800">TEST (15%) 🔒</text>
+      <text x="350" y="262" text-anchor="middle" fill="#f1f5f9" font-size="11">${testN}</text>
+
+      <!-- Fit ONLY on Train -->
+      <line x1="433" y1="63" x2="520" y2="63" stroke="#2dd4bf" stroke-width="3" class="flow-fwd"/>
+      <rect x="522" y="24" width="220" height="78" rx="14" fill="#0f3438" stroke="#4ade80" stroke-width="2.5"/>
+      <text x="632" y="48" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="800">2. FIT + TRANSFORM</text>
+      <text x="632" y="68" text-anchor="middle" fill="#f1f5f9" font-size="11.5">${step3}</text>
+      <text x="632" y="86" text-anchor="middle" fill="#86efac" font-size="10">Hitung μ, σ HANYA dari Train!</text>
+
+      <!-- Apply params downward -->
+      <path d="M632 102 L632 135" stroke="#4ade80" stroke-width="2" stroke-dasharray="4 4"/>
+      <path d="M632 185 L632 222" stroke="#4ade80" stroke-width="2" stroke-dasharray="4 4"/>
+
+      <line x1="433" y1="156" x2="520" y2="156" stroke="#fbbf24" stroke-width="2.4" class="flow-fwd"/>
+      <rect x="522" y="130" width="220" height="54" rx="12" fill="#182745" stroke="#fbbf24" stroke-width="1.8"/>
+      <text x="632" y="153" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">.transform(X_val)</text>
+      <text x="632" y="171" text-anchor="middle" fill="#cbd5e1" font-size="10">Pakai μ, σ milik Train (tanpa fit)</text>
+
+      <line x1="433" y1="249" x2="520" y2="249" stroke="#a78bfa" stroke-width="2.4" class="flow-fwd"/>
+      <rect x="522" y="222" width="220" height="54" rx="12" fill="#182745" stroke="#a78bfa" stroke-width="1.8"/>
+      <text x="632" y="245" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="800">.transform(X_test)</text>
+      <text x="632" y="263" text-anchor="middle" fill="#cbd5e1" font-size="10">Pakai μ, σ milik Train (tanpa fit)</text>
+
+      <!-- Final Tensor Output -->
+      <path d="M742 63 L812 140" stroke="#4ade80" stroke-width="2.4" fill="none" class="flow-fwd"/>
+      <path d="M742 156 L812 156" stroke="#fbbf24" stroke-width="2.4" fill="none" class="flow-fwd"/>
+      <path d="M742 249 L812 172" stroke="#a78bfa" stroke-width="2.4" fill="none" class="flow-fwd"/>
+
+      <rect x="815" y="110" width="168" height="92" rx="14" fill="#0d293e" stroke="#38bdf8" stroke-width="2.5"/>
+      <text x="899" y="138" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="800">3. TENSOR SIAP</text>
+      <text x="899" y="160" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${finalDim}</text>
+      <text x="899" y="182" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="700">✅ 0% Data Leakage</text>
+    `;
+    document.getElementById('prepCaption').className = 'speak-box';
+    document.getElementById('prepCaption').innerHTML = `<strong>✅ Alur BENAR (Sesuai Kode Kami):</strong> Data di-split <em>stratified</em> 70/15/15 terlebih dahulu. Kemudian <code>preprocessor.fit_transform(X_train)</code> hanya mempelajari rata-rata (μ), standar deviasi (σ), dan kategori dari data latih. Data validasi &amp; test hanya di-<code>.transform()</code> sehingga tidak ada informasi masa depan yang bocor!`;
+  } else {
+    // BAD FLOW: DATA LEAKAGE
+    h += `
+      <rect x="25" y="110" width="190" height="90" rx="14" fill="#13223e" stroke="#38bdf8" stroke-width="2"/>
+      <text x="120" y="142" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">1. SEMUA DATA</text>
+      <text x="120" y="164" text-anchor="middle" fill="#f1f5f9" font-size="11.5">${rawLabel}</text>
+      <text x="120" y="184" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="700">Train + Val + Test tercampur!</text>
+
+      <line x1="215" y1="155" x2="310" y2="155" stroke="#fb7185" stroke-width="3.5" class="flow-fwd"/>
+
+      <rect x="312" y="95" width="275" height="120" rx="16" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="3" class="pulse"/>
+      <text x="450" y="128" text-anchor="middle" fill="#fb7185" font-size="14" font-weight="800">⚠️ BAHAYA: FIT SEBELUM SPLIT!</text>
+      <text x="450" y="152" text-anchor="middle" fill="#fecdd3" font-size="11.5">scaler.fit_transform(SELURUH_DATA)</text>
+      <text x="450" y="175" text-anchor="middle" fill="#fff" font-size="11">Statistik μ &amp; σ dari Data Test ikut</text>
+      <text x="450" y="193" text-anchor="middle" fill="#fff" font-size="11">bocor merembes ke Data Train!</text>
+
+      <!-- Red leaking arrows -->
+      <path d="M587 155 L695 72" stroke="#fb7185" stroke-width="3" fill="none" class="flow-fwd"/>
+      <path d="M587 155 L695 155" stroke="#fb7185" stroke-width="3" fill="none" class="flow-fwd"/>
+      <path d="M587 155 L695 238" stroke="#fb7185" stroke-width="3" fill="none" class="flow-fwd"/>
+
+      <rect x="700" y="42" width="260" height="58" rx="12" fill="#2a121b" stroke="#fb7185" stroke-width="2"/>
+      <text x="830" y="68" text-anchor="middle" fill="#fecdd3" font-size="12" font-weight="800">TRAIN (Terkontaminasi Info Test)</text>
+      <text x="830" y="87" text-anchor="middle" fill="#fb7185" font-size="10">Model "mengintip" distribusi test</text>
+
+      <rect x="700" y="126" width="260" height="58" rx="12" fill="#2a121b" stroke="#fb7185" stroke-width="2"/>
+      <text x="830" y="152" text-anchor="middle" fill="#fecdd3" font-size="12" font-weight="800">VALIDATION (Skor Terlalu Optimis)</text>
+      <text x="830" y="171" text-anchor="middle" fill="#fb7185" font-size="10">Evaluasi tidak jujur</text>
+
+      <rect x="700" y="210" width="260" height="58" rx="12" fill="#2a121b" stroke="#fb7185" stroke-width="2"/>
+      <text x="830" y="236" text-anchor="middle" fill="#fecdd3" font-size="12" font-weight="800">TEST (Bocor / Tidak Independen)</text>
+      <text x="830" y="255" text-anchor="middle" fill="#fb7185" font-size="10">Gagal saat dipakai data baru di dunia nyata</text>
+    `;
+    document.getElementById('prepCaption').className = 'speak-box warn';
+    document.getElementById('prepCaption').innerHTML = `<strong>⚠️ Contoh SALAH (Data Leakage):</strong> Jika <code>StandardScaler</code> atau <code>OneHotEncoder</code> di-<em>fit</em> sebelum data di-split, informasi dari data test merembes ke proses pelatihan. <strong>Kami secara ketat menghindari kesalahan ini!</strong>`;
+  }
+  svg.innerHTML = h;
+
+  // Update split table
+  const tbl = document.getElementById('splitTable');
+  if (isM) {
+    tbl.innerHTML = `
+      <thead><tr><th>Partisi</th><th>Jumlah</th><th>Graduate</th><th>Dropout</th><th>Enrolled</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Train (70%)</strong></td><td>3.096</td><td>49,9%</td><td>32,1%</td><td>18,0%</td></tr>
+        <tr><td><strong>Validation (15%)</strong></td><td>664</td><td>50,0%</td><td>32,1%</td><td>17,9%</td></tr>
+        <tr class="highlight"><td><strong>Test (15%) 🔒</strong></td><td>664</td><td>49,8%</td><td>32,2%</td><td>17,9%</td></tr>
+      </tbody>`;
+  } else {
+    tbl.innerHTML = `
+      <thead><tr><th>Partisi</th><th>Jumlah URL</th><th>Phishing (0)</th><th>Legitimate (1)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Train (70%)</strong></td><td>165.056</td><td>42,81%</td><td>57,19%</td></tr>
+        <tr><td><strong>Validation (15%)</strong></td><td>35.369</td><td>42,81%</td><td>57,19%</td></tr>
+        <tr class="highlight"><td><strong>Test (15%) 🔒</strong></td><td>35.370</td><td>42,81%</td><td>57,19%</td></tr>
+      </tbody>`;
+  }
+  renderOhe();
+}
+
+function renderOhe() {
+  const courses = [
+    { code: '171', name: 'Biofuel', vec: [1, 0, 0, 0] },
+    { code: '9254', name: 'Tourism', vec: [0, 1, 0, 0] },
+    { code: '9773', name: 'Nursing', vec: [0, 0, 1, 0] },
+    { code: '33', name: 'Rare (<10)', vec: [0, 0, 0, 1] }
+  ];
+  const cols = ['Course_171', 'Course_9254', 'Course_9773', 'Infrequent'];
+  const c = courses[oheCourse];
+  const svg = document.getElementById('svgOhe');
+  let h = `
+    <rect x="14" y="52" width="128" height="68" rx="12" fill="#182745" stroke="#fbbf24" stroke-width="2"/>
+    <text x="78" y="80" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">Kode Asli</text>
+    <text x="78" y="102" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">${c.code}</text>
+    <line x1="142" y1="86" x2="195" y2="86" stroke="#38bdf8" stroke-width="2.8" class="flow-fwd"/>
+    <text x="168" y="75" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">OHE</text>
+  `;
+  cols.forEach((col, i) => {
+    const x = 204 + i * 72;
+    const on = c.vec[i] === 1;
+    h += `
+      <rect x="${x}" y="44" width="64" height="84" rx="10" fill="${on ? 'rgba(45,212,191,0.22)' : '#0f172a'}" stroke="${on ? '#2dd4bf' : '#334155'}" stroke-width="${on ? 2.5 : 1.3}"/>
+      <text x="${x+32}" y="66" text-anchor="middle" fill="${on ? '#99f6e4' : '#64748b'}" font-size="8.8" font-weight="700">${col}</text>
+      <text x="${x+32}" y="106" text-anchor="middle" fill="${on ? '#2dd4bf' : '#475569'}" font-size="24" font-weight="900">${c.vec[i]}</text>
+    `;
+  });
+  h += `<text x="250" y="158" text-anchor="middle" fill="#94a3b8" font-size="10.5">Model tidak lagi salah mengira kode 9254 "lebih besar" dari 171!</text>`;
+  svg.innerHTML = h;
+}
+
+document.getElementById('prepMultiBtn').onclick = () => {
+  prepDataset = 'multi';
+  document.getElementById('prepMultiBtn').classList.add('active');
+  document.getElementById('prepBinBtn').classList.remove('active');
+  renderPrep();
+};
+document.getElementById('prepBinBtn').onclick = () => {
+  prepDataset = 'bin';
+  document.getElementById('prepBinBtn').classList.add('active');
+  document.getElementById('prepMultiBtn').classList.remove('active');
+  renderPrep();
+};
+document.getElementById('leakSafeBtn').onclick = () => {
+  prepSafe = true;
+  document.getElementById('leakSafeBtn').className = 'btn active-teal';
+  document.getElementById('leakBadBtn').className = 'btn';
+  renderPrep();
+};
+document.getElementById('leakBadBtn').onclick = () => {
+  prepSafe = false;
+  document.getElementById('leakBadBtn').className = 'btn active-coral';
+  document.getElementById('leakSafeBtn').className = 'btn';
+  renderPrep();
+};
+document.querySelectorAll('#oheBtns .btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#oheBtns .btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    oheCourse = parseInt(b.dataset.course, 10);
+    renderOhe();
+  };
+});
+
+// ===================== MODUL 3: NEURON & AKTIVASI =====================
+let actType = 'relu';
+function evalAct(z, type) {
+  if (type === 'relu') return { a: Math.max(0, z), g: z > 0 ? 1 : 0 };
+  if (type === 'leaky') return { a: z >= 0 ? z : 0.01 * z, g: z >= 0 ? 1 : 0.01 };
+  const t = Math.tanh(z);
+  return { a: t, g: 1 - t * t };
+}
+
+function updateNeuron() {
+  const x1 = parseFloat(document.getElementById('slX1').value);
+  const w1 = parseFloat(document.getElementById('slW1').value);
+  const x2 = parseFloat(document.getElementById('slX2').value);
+  const w2 = parseFloat(document.getElementById('slW2').value);
+  const b = parseFloat(document.getElementById('slB').value);
+
+  document.getElementById('vX1').textContent = x1.toFixed(1);
+  document.getElementById('vW1').textContent = w1.toFixed(1);
+  document.getElementById('vX2').textContent = x2.toFixed(1);
+  document.getElementById('vW2').textContent = w2.toFixed(1);
+  document.getElementById('vB').textContent = b.toFixed(1);
+
+  const z = x1 * w1 + x2 * w2 + b;
+  const { a, g } = evalAct(z, actType);
+  const isDead = actType === 'relu' && z <= 0;
+
+  document.getElementById('outZ').textContent = z.toFixed(2);
+  document.getElementById('outA').textContent = a.toFixed(3);
+  document.getElementById('outGrad').textContent = g.toFixed(3);
+  document.getElementById('outGrad').style.color = g === 0 ? '#fb7185' : '#fbbf24';
+
+  // Draw Neuron SVG
+  const svgN = document.getElementById('svgNeuron');
+  const c1 = w1 * x1 >= 0 ? '#2dd4bf' : '#fb7185';
+  const c2 = w2 * x2 >= 0 ? '#2dd4bf' : '#fb7185';
+  svgN.innerHTML = `
+    <line x1="95" y1="52" x2="215" y2="100" stroke="${c1}" stroke-width="${Math.min(5, Math.abs(w1)*2+1.2)}" class="flow-fwd"/>
+    <line x1="95" y1="148" x2="215" y2="100" stroke="${c2}" stroke-width="${Math.min(5, Math.abs(w2)*2+1.2)}" class="flow-fwd"/>
+    <line x1="255" y1="100" x2="340" y2="100" stroke="#38bdf8" stroke-width="3" class="flow-fwd"/>
+    <line x1="392" y1="100" x2="460" y2="100" stroke="${isDead ? '#64748b' : '#2dd4bf'}" stroke-width="3" class="${isDead ? '' : 'flow-fwd'}"/>
+
+    <rect x="16" y="32" width="82" height="40" rx="10" fill="#182745" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="57" y="57" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">x₁ = ${x1.toFixed(1)}</text>
+
+    <rect x="16" y="128" width="82" height="40" rx="10" fill="#182745" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="57" y="153" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">x₂ = ${x2.toFixed(1)}</text>
+
+    <text x="155" y="64" text-anchor="middle" fill="${c1}" font-size="10.5" font-weight="700">× w₁ (${w1.toFixed(1)})</text>
+    <text x="155" y="144" text-anchor="middle" fill="${c2}" font-size="10.5" font-weight="700">× w₂ (${w2.toFixed(1)})</text>
+
+    <circle cx="235" cy="100" r="30" fill="#13223e" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="235" y="96" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="900">Σ + b</text>
+    <text x="235" y="114" text-anchor="middle" fill="#cbd5e1" font-size="10">z=${z.toFixed(2)}</text>
+
+    <rect x="328" y="68" width="76" height="64" rx="14" fill="${isDead ? '#2a121b' : '#0f3438'}" stroke="${isDead ? '#fb7185' : '#2dd4bf'}" stroke-width="2.5"/>
+    <text x="366" y="96" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${actType==='relu'?'ReLU':actType==='leaky'?'Leaky':'Tanh'}</text>
+    <text x="366" y="114" text-anchor="middle" fill="${isDead?'#fb7185':'#2dd4bf'}" font-size="10">${isDead?'MATI (0)':'AKTIF'}</text>
+
+    <circle cx="478" cy="100" r="28" fill="#182745" stroke="${isDead?'#fb7185':'#4ade80'}" stroke-width="2.5"/>
+    <text x="478" y="97" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${a.toFixed(2)}</text>
+    <text x="478" y="112" text-anchor="middle" fill="#94a3b8" font-size="9.5">output a</text>
+  `;
+
+  // Draw Activation Graph SVG
+  const svgG = document.getElementById('svgActGraph');
+  const W = 500, H = 280, ox = 250, oy = 175, sx = 46, sy = 44;
+  let pathD = '';
+  for (let zi = -4.5; zi <= 4.5; zi += 0.1) {
+    const yi = evalAct(zi, actType).a;
+    // amplify negative slope slightly on graph for LeakyReLU visibility? Keep faithful + annotate
+    const px = ox + zi * sx;
+    const py = oy - yi * sy;
+    pathD += (zi === -4.5 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1) + ' ';
+  }
+  const cz = Math.max(-4.3, Math.min(4.3, z));
+  const ca = evalAct(cz, actType).a;
+  const dotX = ox + cz * sx;
+  const dotY = oy - ca * sy;
+
+  svgG.innerHTML = `
+    <!-- Grid -->
+    <line x1="30" y1="${oy}" x2="470" y2="${oy}" stroke="#475569" stroke-width="1.5"/>
+    <line x1="${ox}" y1="20" x2="${ox}" y2="260" stroke="#475569" stroke-width="1.5"/>
+    <text x="462" y="${oy-8}" fill="#94a3b8" font-size="11">z</text>
+    <text x="${ox+8}" y="30" fill="#94a3b8" font-size="11">f(z)</text>
+    ${actType==='tanh' ? `<line x1="30" y1="${oy-sy}" x2="470" y2="${oy-sy}" stroke="#334155" stroke-dasharray="4 4"/><text x="36" y="${oy-sy-5}" fill="#64748b" font-size="10">+1</text>
+    <line x1="30" y1="${oy+sy}" x2="470" y2="${oy+sy}" stroke="#334155" stroke-dasharray="4 4"/><text x="36" y="${oy+sy-5}" fill="#64748b" font-size="10">-1</text>` : ''}
+
+    <!-- Curve -->
+    <path d="${pathD}" fill="none" stroke="${actType==='leaky'?'#2dd4bf':actType==='tanh'?'#a78bfa':'#38bdf8'}" stroke-width="3.5"/>
+
+    <!-- Projection lines -->
+    <line x1="${dotX}" y1="${oy}" x2="${dotX}" y2="${dotY}" stroke="#fbbf24" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <line x1="${ox}" y1="${dotY}" x2="${dotX}" y2="${dotY}" stroke="#fbbf24" stroke-dasharray="4 4" stroke-width="1.5"/>
+
+    <!-- Moving point -->
+    <circle cx="${dotX}" cy="${dotY}" r="9" fill="${isDead?'#fb7185':'#fbbf24'}" stroke="#fff" stroke-width="2.5"/>
+    <rect x="${Math.min(355, Math.max(20, dotX-60))}" y="${Math.max(12, dotY-44)}" width="130" height="28" rx="8" fill="#070d1a" stroke="#fbbf24"/>
+    <text x="${Math.min(420, Math.max(85, dotX+5))}" y="${Math.max(30, dotY-26)}" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="800">(z=${z.toFixed(2)}, a=${a.toFixed(2)})</text>
+  `;
+
+  const formulas = {
+    relu: 'Formula ReLU: f(z) = max(0, z) · Cepat &amp; dipakai di pemenang Binary E3',
+    leaky: 'Formula LeakyReLU: f(z) = z jika z ≥ 0, dan 0,01z jika z &lt; 0 · Pemenang Multi-Class E5!',
+    tanh: 'Formula Tanh: f(z) = (eᶻ - e⁻ᶻ)/(eᶻ + e⁻ᶻ) · Rentang (-1, +1), zero-centered'
+  };
+  document.getElementById('actFormula').innerHTML = formulas[actType];
+
+  const exp = document.getElementById('actExplain');
+  if (actType === 'relu') {
+    exp.className = isDead ? 'speak-box warn' : 'speak-box';
+    exp.innerHTML = isDead
+      ? `<strong>☠️ Dying ReLU Terdeteksi!</strong> Karena <code>z = ${z.toFixed(2)} ≤ 0</code>, output = 0 dan <strong>gradien = 0</strong>. Saat backpropagation, bobot neuron ini tidak bisa diperbarui!`
+      : `<strong>✅ ReLU Aktif:</strong> Karena <code>z &gt; 0</code>, gradien = 1 penuh sehingga sinyal belajar mengalir cepat tanpa vanishing gradient.`;
+  } else if (actType === 'leaky') {
+    exp.className = 'speak-box';
+    exp.innerHTML = z < 0
+      ? `<strong>💡 Solusi LeakyReLU (Pemenang E5!):</strong> Walau <code>z = ${z.toFixed(2)} &lt; 0</code>, masih ada kemiringan kecil <strong>0,01</strong> sehingga neuron tidak mati dan tetap menerima gradien saat backpropagation!`
+      : `<strong>✅ LeakyReLU di Sisi Positif:</strong> Sama cepatnya dengan ReLU (gradien = 1), namun jauh lebih aman saat z negatif.`;
+  } else {
+    exp.className = 'speak-box';
+    exp.innerHTML = Math.abs(z) > 2.2
+      ? `<strong>⚠️ Saturasi / Vanishing Gradient di Tanh:</strong> Saat <code>|z| = ${Math.abs(z).toFixed(2)}</code> besar, kurva mendatar dan gradien menyusut ke <strong>${g.toFixed(3)}</strong> — ini sebabnya E4 butuh ~12 epoch dibanding E5 (~6 epoch).`
+      : `<strong>⚖️ Tanh di Zona Aktif:</strong> Output berpusat di nol (-1 s/d +1) dengan gradien kuat (${g.toFixed(2)}), cocok di sekitar z = 0.`;
+  }
+}
+
+['slX1','slW1','slX2','slW2','slB'].forEach(id => document.getElementById(id).addEventListener('input', updateNeuron));
+document.querySelectorAll('#actSelect .btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#actSelect .btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    actType = b.dataset.act;
+    updateNeuron();
+  };
+});
+document.getElementById('btnTriggerDead').onclick = () => {
+  document.getElementById('slX1').value = -1.8; document.getElementById('slW1').value = 1.0;
+  document.getElementById('slX2').value = -1.2; document.getElementById('slW2').value = 0.7;
+  document.getElementById('slB').value = -0.5;
+  updateNeuron();
+};
+document.getElementById('btnTriggerPos').onclick = () => {
+  document.getElementById('slX1').value = 1.6; document.getElementById('slW1').value = 1.1;
+  document.getElementById('slX2').value = 0.8; document.getElementById('slW2').value = 0.6;
+  document.getElementById('slB').value = 0.2;
+  updateNeuron();
+};
+
+// ===================== MODUL 4: FULL MLP & SOFTMAX/SIGMOID =====================
+let mlpMode = 'binary';
+let mlpStage = 0;
+let mlpTimer = null;
+
+const MLP_CFG = {
+  binary: {
+    inSub: '50 fitur URL', hSub: '128 → 64 → 32 (ReLU)', outTitle: 'OUTPUT (1 NEURON)', outSub: 'Sigmoid (≥ 0.5)',
+    inputs: ['URLSimilarityIndex', 'IsHTTPS', 'HasSocialNet', 'LineOfCode'],
+    outputs: [{ label: 'Legitimate', val: '99,9%', raw: 'z=+7.2', col: '#2dd4bf' }],
+    loss: 'BCEWithLogitsLoss',
+    caps: [
+      '<strong>1. Input Layer (50 fitur):</strong> Vektor fitur URL yang sudah distandardisasi (seperti <em>URLSimilarityIndex, IsHTTPS, LineOfCode</em>) masuk ke jaringan.',
+      '<strong>2. Hidden Layers (128 → 64 → 32 + ReLU):</strong> Tiga lapisan tersembunyi mengekstrak pola kombinasi non-linear fitur URL dan konten halaman web.',
+      '<strong>3. Output Layer (1 Neuron + Sigmoid):</strong> 1 logit tunggal dipetakan Sigmoid menjadi probabilitas 0–1. Karena <code>P = 0,999 ≥ 0,5</code> → diprediksi <strong>Legitimate</strong>.',
+      '<strong>4. Perhitungan Loss (BCEWithLogitsLoss):</strong> Membandingkan logit prediksi dengan label asli (0 atau 1). Makin jauh dari kebenaran, loss makin besar.',
+      '<strong>5. Backpropagation &amp; Adam:</strong> Gradien mengalir mundur (garis merah) via Aturan Rantai; optimizer <strong>Adam (lr=0,001)</strong> memperbarui seluruh bobot.'
+    ]
+  },
+  multi: {
+    inSub: '127 fitur (OHE+Scaler)', hSub: '128 → 64 → 32 (LeakyReLU)', outTitle: 'OUTPUT (3 NEURON)', outSub: 'Softmax (Total 100%)',
+    inputs: ['SKS Lulus Sem 2', 'Nilai Sem 2', 'UKT Lancar', 'Course (OHE)'],
+    outputs: [
+      { label: 'Dropout', val: '5%', raw: 'z=-0.8', col: '#fb7185' },
+      { label: 'Enrolled', val: '12%', raw: 'z=+0.1', col: '#fbbf24' },
+      { label: 'Graduate', val: '83%', raw: 'z=+2.0', col: '#2dd4bf' }
+    ],
+    loss: 'CrossEntropyLoss',
+    caps: [
+      '<strong>1. Input Layer (127 fitur):</strong> Fitur mahasiswa hasil One-Hot Encoding (9 kat) &amp; StandardScaler (19 num) + 8 biner masuk ke jaringan.',
+      '<strong>2. Hidden Layers (128 → 64 → 32 + LeakyReLU):</strong> Tiga hidden layer memadatkan pola akademik &amp; demografi mahasiswa menggunakan LeakyReLU.',
+      '<strong>3. Output Layer (3 Neuron + Softmax):</strong> Tiga logit diubah Softmax menjadi distribusi probabilitas total 100%. Prediksi argmax: <strong>Graduate (83%)</strong>.',
+      '<strong>4. Perhitungan Loss (CrossEntropyLoss):</strong> Mengukur jarak distribusi prediksi terhadap kelas aktual (dapat ditambah <code>class_weight</code> untuk Enrolled).',
+      '<strong>5. Backpropagation &amp; Adam:</strong> Gradien ∂L/∂w merambat mundur dari output ke input, memperbarui bobot agar epoch berikutnya makin akurat.'
+    ]
+  }
+};
+
+function renderMlp() {
+  const m = MLP_CFG[mlpMode];
+  const svg = document.getElementById('svgMlp');
+  const xs = [135, 360, 520, 675, 855];
+  const inN = m.inputs.map((t, i) => ({ x: xs[0], y: 90 + i * 62, t }));
+  const h1 = [0,1,2,3,4].map(i => ({ x: xs[1], y: 74 + i * 54 }));
+  const h2 = [0,1,2,3].map(i => ({ x: xs[2], y: 98 + i * 56 }));
+  const h3 = [0,1,2].map(i => ({ x: xs[3], y: 122 + i * 60 }));
+  const outN = m.outputs.map((o, i) => {
+    const gap = m.outputs.length === 1 ? 0 : 84;
+    const sy = 182 - ((m.outputs.length - 1) * gap) / 2;
+    return { x: xs[4], y: sy + i * gap, ...o };
+  });
+
+  const isBack = mlpStage === 4;
+  let h = `
+    <text x="${xs[0]-15}" y="30" text-anchor="middle" fill="${mlpStage===0?'#38bdf8':'#64748b'}" font-size="12" font-weight="800">INPUT LAYER</text>
+    <text x="${xs[0]-15}" y="46" text-anchor="middle" fill="#94a3b8" font-size="10.5">${m.inSub}</text>
+    <text x="${xs[2]}" y="30" text-anchor="middle" fill="${mlpStage===1?'#2dd4bf':'#64748b'}" font-size="12" font-weight="800">3 HIDDEN LAYERS</text>
+    <text x="${xs[2]}" y="46" text-anchor="middle" fill="#94a3b8" font-size="10.5">${m.hSub}</text>
+    <text x="${xs[4]}" y="30" text-anchor="middle" fill="${mlpStage>=2?'#fbbf24':'#64748b'}" font-size="12" font-weight="800">${m.outTitle}</text>
+    <text x="${xs[4]}" y="46" text-anchor="middle" fill="#94a3b8" font-size="10.5">${m.outSub}</text>
+  `;
+
+  function edges(A, B, activeFwd) {
+    A.forEach(a => B.forEach(b => {
+      const col = isBack ? '#fb7185' : (activeFwd ? '#2dd4bf' : '#334155');
+      const op = isBack ? 0.72 : (activeFwd ? 0.8 : 0.25);
+      const w = isBack || activeFwd ? 2.1 : 1.1;
+      const cls = isBack ? 'flow-bwd' : (activeFwd ? 'flow-fwd' : '');
+      h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}" class="${cls}"/>`;
+    }));
+  }
+  edges(inN.map(n=>({x:n.x+56,y:n.y})), h1, mlpStage === 1);
+  edges(h1, h2, mlpStage === 1);
+  edges(h2, h3, mlpStage === 1);
+  edges(h3, outN, mlpStage === 2);
+
+  // Layer size labels
+  [[xs[1],'128'],[xs[2],'64'],[xs[3],'32']].forEach(([lx, lt]) => {
+    h += `<text x="${lx}" y="316" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="700">${lt} neuron</text>`;
+  });
+
+  // Inputs
+  inN.forEach(n => {
+    const hi = mlpStage === 0;
+    h += `
+      <rect x="${n.x-105}" y="${n.y-18}" width="155" height="36" rx="9" fill="${hi?'#0f2f4c':'#132038'}" stroke="${hi?'#38bdf8':'#334155'}" stroke-width="${hi?2.3:1.4}"/>
+      <text x="${n.x-28}" y="${n.y+4}" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="700">${n.t}</text>
+      <circle cx="${n.x+56}" cy="${n.y}" r="5.5" fill="${hi?'#38bdf8':'#475569'}"/>
+    `;
+  });
+
+  // Hiddens
+  [...h1, ...h2, ...h3].forEach(n => {
+    const hi = mlpStage === 1;
+    h += `<circle cx="${n.x}" cy="${n.y}" r="16" fill="${isBack?'#2d1320':(hi?'#0e373a':'#14223a')}" stroke="${isBack?'#fb7185':(hi?'#2dd4bf':'#334155')}" stroke-width="${hi||isBack?2.5:1.6}"/>
+          <text x="${n.x}" y="${n.y+3.5}" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="700">f(z)</text>`;
+  });
+
+  // Outputs
+  outN.forEach(n => {
+    const hi = mlpStage === 2 || mlpStage === 3;
+    h += `
+      <circle cx="${n.x}" cy="${n.y}" r="31" fill="${hi?'#1a2d4d':'#14223a'}" stroke="${isBack?'#fb7185':(hi?n.col:'#475569')}" stroke-width="${hi||isBack?3.2:1.8}"/>
+      <text x="${n.x}" y="${n.y-3}" text-anchor="middle" fill="${hi?n.col:'#f1f5f9'}" font-size="13" font-weight="800">${mlpStage>=2?n.val:'ŷ'}</text>
+      <text x="${n.x}" y="${n.y+12}" text-anchor="middle" fill="#cbd5e1" font-size="10" font-weight="600">${n.label}</text>
+    `;
+  });
+
+  // Loss / Backprop banner
+  if (mlpStage === 3) {
+    h += `<rect x="740" y="318" width="235" height="34" rx="17" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="1.8" class="pulse"/>
+          <text x="857" y="339" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="800">⚖️ Loss = ${m.loss}(ŷ, y)</text>`;
+  } else if (mlpStage === 4) {
+    h += `<rect x="275" y="324" width="450" height="32" rx="16" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="1.8"/>
+          <text x="500" y="344" text-anchor="middle" fill="#fecdd3" font-size="12" font-weight="800">◀── Backpropagation: w ← w − η · ∂L/∂w (Optimizer Adam) ──</text>`;
+  } else {
+    h += `<rect x="345" y="324" width="310" height="32" rx="16" fill="rgba(45,212,191,0.12)" stroke="#2dd4bf" stroke-width="1.5"/>
+          <text x="500" y="344" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">── Forward Propagation (Aliran Maju) ──▶</text>`;
+  }
+
+  svg.innerHTML = h;
+  const cap = document.getElementById('mlpCaption');
+  cap.className = isBack ? 'speak-box warn' : 'speak-box';
+  cap.innerHTML = m.caps[mlpStage];
+
+  document.querySelectorAll('#mlpStageBtns .btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.st, 10) === mlpStage);
+  });
+}
+
+document.getElementById('mlpBinBtn').onclick = () => {
+  mlpMode = 'binary';
+  document.getElementById('mlpBinBtn').classList.add('active');
+  document.getElementById('mlpMultiBtn').classList.remove('active');
+  renderMlp();
+};
+document.getElementById('mlpMultiBtn').onclick = () => {
+  mlpMode = 'multi';
+  document.getElementById('mlpMultiBtn').classList.add('active');
+  document.getElementById('mlpBinBtn').classList.remove('active');
+  renderMlp();
+};
+document.querySelectorAll('#mlpStageBtns .btn').forEach(b => {
+  b.onclick = () => { mlpStage = parseInt(b.dataset.st, 10); renderMlp(); };
+});
+document.getElementById('mlpAutoBtn').onclick = (e) => {
+  if (mlpTimer) { clearInterval(mlpTimer); mlpTimer = null; e.target.textContent = '▶ Auto Play'; }
+  else { e.target.textContent = '⏸ Stop Auto'; mlpTimer = setInterval(() => { mlpStage = (mlpStage + 1) % 5; renderMlp(); }, 2200); }
+};
+
+function updateProbDemo() {
+  const z0 = parseFloat(document.getElementById('lgDrop').value);
+  const z1 = parseFloat(document.getElementById('lgEnr').value);
+  const z2 = parseFloat(document.getElementById('lgGrad').value);
+  document.getElementById('vLgDrop').textContent = z0.toFixed(1);
+  document.getElementById('vLgEnr').textContent = z1.toFixed(1);
+  document.getElementById('vLgGrad').textContent = z2.toFixed(1);
+  const ex = [Math.exp(z0), Math.exp(z1), Math.exp(z2)];
+  const sum = ex[0] + ex[1] + ex[2];
+  const ps = ex.map(v => (v / sum) * 100);
+  renderBars('softmaxBars', [
+    { label: 'P(Dropout)', pct: ps[0], color: '#fb7185' },
+    { label: 'P(Enrolled)', pct: ps[1], color: '#fbbf24' },
+    { label: 'P(Graduate)', pct: ps[2], color: '#2dd4bf' }
+  ]);
+
+  const zb = parseFloat(document.getElementById('lgBin').value);
+  document.getElementById('vLgBin').textContent = zb.toFixed(1);
+  const sig = 1 / (1 + Math.exp(-zb));
+  const pred = sig >= 0.5 ? 'Legitimate (1)' : 'Phishing (0)';
+  const col = sig >= 0.5 ? '#2dd4bf' : '#fb7185';
+  document.getElementById('sigmoidOut').innerHTML = `
+    <div class="bar-row">
+      <span style="font-weight:700;">P(Legitimate)</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(sig*100).toFixed(1)}%;background:${col};"></div></div>
+      <span style="font-family:monospace;font-weight:800;color:${col};">${(sig*100).toFixed(1)}%</span>
+    </div>
+    <div style="font-size:0.84rem;margin-top:6px;">Keputusan (Ambang 0,5): <strong style="color:${col};">${pred}</strong></div>
+  `;
+}
+['lgDrop','lgEnr','lgGrad','lgBin'].forEach(id => document.getElementById(id).addEventListener('input', updateProbDemo));
+
+// ===================== MODUL 5: OPTIMIZER RACE (CANVAS) =====================
+let optAnim = null, optRunning = false, optStepCount = 0;
+let racers = [];
+
+function lossFn(x, y) { return 0.12 * (x - 3.6) * (x - 3.6) + 1.35 * (y - 0.1) * (y - 0.1); }
+function gradFn(x, y) { return [0.24 * (x - 3.6), 2.7 * (y - 0.1)]; }
+
+function resetOptRace() {
+  optStepCount = 0;
+  racers = [
+    { name: 'Adam (lr=0,001 — E5)', color: '#2dd4bf', x: -3.5, y: 1.55, mx: 0, my: 0, vx: 0, vy: 0, trail: [[-3.5, 1.55]], done: false, doneEp: null },
+    { name: 'SGD + Momentum (E8)', color: '#fb7185', x: -3.5, y: 1.55, vx: 0, vy: 0, trail: [[-3.5, 1.55]], done: false, doneEp: null },
+    { name: 'Adam (lr=0,0001 — E9)', color: '#fbbf24', x: -3.5, y: 1.55, mx: 0, my: 0, vx: 0, vy: 0, trail: [[-3.5, 1.55]], done: false, doneEp: null }
+  ];
+  drawOptLandscape();
+  renderOptStats();
+}
+
+function stepOptRace() {
+  optStepCount++;
+  // Racer 0: Adam lr=0.001 (scaled for 2D visual)
+  const r0 = racers[0];
+  if (!r0.done) {
+    const [gx, gy] = gradFn(r0.x, r0.y);
+    r0.mx = 0.85 * r0.mx + 0.15 * gx; r0.my = 0.85 * r0.my + 0.15 * gy;
+    r0.vx = 0.95 * r0.vx + 0.05 * gx * gx; r0.vy = 0.95 * r0.vy + 0.05 * gy * gy;
+    const mxh = r0.mx / (1 - Math.pow(0.85, optStepCount));
+    const myh = r0.my / (1 - Math.pow(0.85, optStepCount));
+    const vxh = r0.vx / (1 - Math.pow(0.95, optStepCount));
+    const vyh = r0.vy / (1 - Math.pow(0.95, optStepCount));
+    r0.x -= 0.34 * mxh / (Math.sqrt(vxh) + 1e-6);
+    r0.y -= 0.34 * myh / (Math.sqrt(vyh) + 1e-6);
+    r0.trail.push([r0.x, r0.y]);
+    if (lossFn(r0.x, r0.y) < 0.025) { r0.done = true; r0.doneEp = optStepCount; }
+  }
+  // Racer 1: SGD + Momentum (oscillates in steep y valley)
+  const r1 = racers[1];
+  if (!r1.done) {
+    const [gx, gy] = gradFn(r1.x, r1.y);
+    r1.vx = 0.86 * r1.vx - 0.14 * gx;
+    r1.vy = 0.86 * r1.vy - 0.14 * gy;
+    r1.x += r1.vx; r1.y += r1.vy;
+    r1.trail.push([r1.x, r1.y]);
+    if (lossFn(r1.x, r1.y) < 0.025) { r1.done = true; r1.doneEp = optStepCount; }
+  }
+  // Racer 2: Adam lr=0.0001 (tiny steps)
+  const r2 = racers[2];
+  if (!r2.done) {
+    const [gx, gy] = gradFn(r2.x, r2.y);
+    r2.mx = 0.85 * r2.mx + 0.15 * gx; r2.my = 0.85 * r2.my + 0.15 * gy;
+    r2.vx = 0.95 * r2.vx + 0.05 * gx * gx; r2.vy = 0.95 * r2.vy + 0.05 * gy * gy;
+    const mxh = r2.mx / (1 - Math.pow(0.85, optStepCount));
+    const myh = r2.my / (1 - Math.pow(0.85, optStepCount));
+    const vxh = r2.vx / (1 - Math.pow(0.95, optStepCount));
+    const vyh = r2.vy / (1 - Math.pow(0.95, optStepCount));
+    r2.x -= 0.075 * mxh / (Math.sqrt(vxh) + 1e-6);
+    r2.y -= 0.075 * myh / (Math.sqrt(vyh) + 1e-6);
+    r2.trail.push([r2.x, r2.y]);
+    if (lossFn(r2.x, r2.y) < 0.025) { r2.done = true; r2.doneEp = optStepCount; }
+  }
+  drawOptLandscape();
+  renderOptStats();
+  if (optStepCount >= 110 || racers.every(r => r.done)) {
+    optRunning = false;
+    clearInterval(optAnim);
+    document.getElementById('optPlayBtn').textContent = '▶ Mulai / Jeda Balapan';
+  }
+}
+
+function drawOptLandscape() {
+  const cv = document.getElementById('optCanvas');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#081020'; ctx.fillRect(0, 0, W, H);
+  const toX = x => ((x + 4.5) / 9.2) * W;
+  const toY = y => H / 2 - (y / 2.2) * (H / 2);
+
+  // Contour ellipses around (3.6, 0.1)
+  const cx = toX(3.6), cy = toY(0.1);
+  for (let lv = 1; lv <= 10; lv++) {
+    const L = lv * 0.48;
+    const rx = Math.sqrt(L / 0.12) * (W / 9.2);
+    const ry = Math.sqrt(L / 1.35) * (H / 4.4);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(56, 189, 248, ${0.32 - lv * 0.022})`;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
+
+  // Global minimum star
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = 'bold 20px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('★', cx, cy + 7);
+  ctx.font = 'bold 11px sans-serif';
+  ctx.fillStyle = '#fde68a';
+  ctx.fillText('Minimum Loss', cx - 18, cy + 26);
+
+  // Trails & dots
+  racers.forEach(r => {
+    ctx.beginPath();
+    r.trail.forEach(([x, y], i) => {
+      if (i === 0) ctx.moveTo(toX(x), toY(y));
+      else ctx.lineTo(toX(x), toY(y));
+    });
+    ctx.strokeStyle = r.color;
+    ctx.lineWidth = 2.8;
+    ctx.stroke();
+
+    const [lx, ly] = r.trail[r.trail.length - 1];
+    ctx.beginPath();
+    ctx.arc(toX(lx), toY(ly), 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = r.color; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  });
+
+  ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
+  ctx.fillText(`Step Simulasi: ${optStepCount}`, 14, 22);
+}
+
+function renderOptStats() {
+  document.getElementById('optStats').innerHTML = racers.map(r => {
+    const l = lossFn(r.x, r.y);
+    const prog = Math.max(4, Math.min(100, (1 - l / 8.8) * 100));
+    return `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.81rem;margin-bottom:4px;">
+          <strong style="color:${r.color};">● ${r.name}</strong>
+          <span style="font-family:monospace;">Loss: ${l.toFixed(3)} ${r.done ? '✅ Konvergen!' : ''}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${prog}%;background:${r.color};"></div></div>
+      </div>`;
+  }).join('');
+}
+
+document.getElementById('optPlayBtn').onclick = () => {
+  if (optRunning) {
+    optRunning = false; clearInterval(optAnim);
+    document.getElementById('optPlayBtn').textContent = '▶ Lanjutkan Balapan';
+  } else {
+    if (optStepCount >= 110 || racers.every(r => r.done)) resetOptRace();
+    optRunning = true;
+    document.getElementById('optPlayBtn').textContent = '⏸ Jeda';
+    optAnim = setInterval(stepOptRace, 75);
+  }
+};
+document.getElementById('optResetBtn').onclick = () => {
+  optRunning = false; clearInterval(optAnim);
+  document.getElementById('optPlayBtn').textContent = '▶ Mulai / Jeda Balapan';
+  resetOptRace();
+};
+
+// ===================== MODUL 6: EARLY STOPPING & REGULARISASI =====================
+let esCur = 1, esTimer = null, esRestored = false;
+const ES_MAX = 31;
+// Realistic curve mirroring E5 Student Dropout (best val loss at epoch 6, patience=25 -> stops at 31)
+function getEsTrain(ep) { return 0.92 * Math.exp(-0.14 * (ep - 1)) + 0.13; }
+function getEsVal(ep) {
+  if (ep <= 6) return 0.88 - 0.30 * Math.sin(((ep - 1) / 5) * (Math.PI / 2));
+  return 0.58 + 0.0155 * (ep - 6) + 0.008 * Math.sin(ep * 1.4);
+}
+
+function drawEsCurve() {
+  const cv = document.getElementById('esCanvas');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#081020'; ctx.fillRect(0, 0, W, H);
+
+  const padL = 48, padR = 20, padT = 24, padB = 34;
+  const gw = W - padL - padR, gh = H - padT - padB;
+  const ex = ep => padL + ((ep - 1) / (ES_MAX - 1)) * gw;
+  const ey = v => padT + (1 - (v - 0.1) / 1.0) * gh;
+
+  // Overfitting zone shaded red after epoch 6
+  if (esCur > 6) {
+    ctx.fillStyle = 'rgba(251,113,133,0.12)';
+    ctx.fillRect(ex(6), padT, ex(esCur) - ex(6), gh);
+    ctx.fillStyle = '#fda4af'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('ZONA OVERFITTING (Val Loss Naik)', (ex(6) + ex(esCur)) / 2, padT + 18);
+  }
+
+  // Axes
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+  ctx.fillStyle = '#94a3b8'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+  [1, 6, 15, 25, 31].forEach(ep => ctx.fillText(`Ep ${ep}`, ex(ep), H - 14));
+  ctx.textAlign = 'right';
+  [0.2, 0.5, 0.8, 1.0].forEach(v => ctx.fillText(v.toFixed(1), padL - 7, ey(v) + 4));
+
+  // Best epoch vertical line
+  if (esCur >= 6) {
+    ctx.strokeStyle = '#2dd4bf'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(ex(6), padT); ctx.lineTo(ex(6), H - padB); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Train Loss line
+  ctx.beginPath();
+  for (let ep = 1; ep <= esCur; ep++) {
+    if (ep === 1) ctx.moveTo(ex(ep), ey(getEsTrain(ep)));
+    else ctx.lineTo(ex(ep), ey(getEsTrain(ep)));
+  }
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+
+  // Val Loss line
+  ctx.beginPath();
+  for (let ep = 1; ep <= esCur; ep++) {
+    if (ep === 1) ctx.moveTo(ex(ep), ey(getEsVal(ep)));
+    else ctx.lineTo(ex(ep), ey(getEsVal(ep)));
+  }
+  ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3; ctx.stroke();
+
+  // Highlight Best Weight marker
+  if (esCur >= 6) {
+    ctx.beginPath(); ctx.arc(ex(6), ey(getEsVal(6)), esRestored ? 8.5 : 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#2dd4bf'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  }
+  if (esRestored) {
+    ctx.fillStyle = '#4ade80'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('⏪ Bobot Terbaik Epoch 6 Dikembalikan!', ex(6) + 12, ey(getEsVal(6)) + 4);
+  }
+
+  // Legend
+  ctx.fillStyle = '#38bdf8'; ctx.fillRect(W - 155, padT + 26, 12, 4);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Train Loss', W - 138, padT + 31);
+  ctx.fillStyle = '#fb7185'; ctx.fillRect(W - 155, padT + 44, 12, 4);
+  ctx.fillStyle = '#cbd5e1'; ctx.fillText('Validation Loss', W - 138, padT + 49);
+
+  // KPIs
+  const bestEp = Math.min(esCur, 6);
+  const wait = Math.max(0, esCur - 6);
+  document.getElementById('esEpoch').textContent = esCur;
+  document.getElementById('esBest').textContent = bestEp;
+  document.getElementById('esWait').textContent = `${wait} / 25`;
+  const st = document.getElementById('esState');
+  if (esRestored) { st.textContent = 'Restored Ep 6!'; st.style.color = '#4ade80'; }
+  else if (esCur > 6) { st.textContent = 'Overfitting...'; st.style.color = '#fb7185'; }
+  else { st.textContent = 'Membaik ↓'; st.style.color = '#2dd4bf'; }
+}
+
+document.getElementById('esPlayBtn').onclick = () => {
+  if (esTimer) { clearInterval(esTimer); esTimer = null; document.getElementById('esPlayBtn').textContent = '▶ Putar Epoch'; return; }
+  if (esCur >= ES_MAX) { esCur = 1; esRestored = false; }
+  document.getElementById('esPlayBtn').textContent = '⏸ Jeda';
+  esTimer = setInterval(() => {
+    if (esCur < ES_MAX) { esCur++; drawEsCurve(); }
+    else { esRestored = true; drawEsCurve(); clearInterval(esTimer); esTimer = null; document.getElementById('esPlayBtn').textContent = '↻ Putar Ulang'; }
+  }, 140);
+};
+document.getElementById('esResetBtn').onclick = () => {
+  clearInterval(esTimer); esTimer = null; esCur = 1; esRestored = false;
+  document.getElementById('esPlayBtn').textContent = '▶ Putar Epoch';
+  drawEsCurve();
+};
+
+// Regularization Sandbox
+let regState = { dropout: false, bn: false, wd: false };
+let dropMask = [0, 0, 1, 0, 1, 0, 0, 1, 0];
+
+function renderRegSvg() {
+  const svg = document.getElementById('svgReg');
+  const cols = [
+    [60, [65, 135, 205]],
+    [215, [45, 105, 165, 225]],
+    [365, [65, 135, 205]],
+    [470, [135]]
+  ];
+  let h = '';
+  // Draw edges
+  const weights = [3.8, 1.5, 4.4, 2.2, 1.8, 4.2, 2.6];
+  for (let c = 0; c < cols.length - 1; c++) {
+    cols[c][1].forEach((y1, i) => {
+      cols[c+1][1].forEach((y2, j) => {
+        const d1 = c === 1 && regState.dropout && dropMask[i];
+        const d2 = (c + 1 === 1 && regState.dropout && dropMask[j]) || (c + 1 === 2 && regState.dropout && dropMask[4 + j]);
+        const off = d1 || d2;
+        const baseW = weights[(i * 3 + j) % weights.length];
+        const w = off ? 1 : (regState.wd ? Math.max(1.3, baseW * 0.48) : baseW);
+        h += `<line x1="${cols[c][0]}" y1="${y1}" x2="${cols[c+1][0]}" y2="${y2}" stroke="${off ? '#334155' : (regState.wd ? '#38bdf8' : '#2dd4bf')}" stroke-width="${w}" stroke-opacity="${off ? 0.2 : 0.7}" stroke-dasharray="${off ? '4 4' : ''}"/>`;
+      });
+    });
+  }
+  // BatchNorm vertical band
+  if (regState.bn) {
+    h += `<rect x="274" y="20" width="32" height="230" rx="10" fill="rgba(167,139,250,0.22)" stroke="#a78bfa" stroke-width="2" class="pulse"/>
+          <text x="290" y="138" text-anchor="middle" fill="#ddd6fe" font-size="10" font-weight="800" transform="rotate(-90 290 138)">BatchNorm (μ=0, σ=1)</text>`;
+  }
+  // Nodes
+  cols.forEach(([x, ys], c) => {
+    ys.forEach((y, i) => {
+      const off = (c === 1 && regState.dropout && dropMask[i]) || (c === 2 && regState.dropout && dropMask[4 + i]);
+      h += `<circle cx="${x}" cy="${y}" r="18" fill="${off ? '#1f121a' : '#13223e'}" stroke="${off ? '#fb7185' : (c===3?'#fbbf24':'#38bdf8')}" stroke-width="2.2"/>`;
+      if (off) {
+        h += `<text x="${x}" y="${y+5}" text-anchor="middle" fill="#fb7185" font-size="15" font-weight="900">✕</text>`;
+      } else {
+        h += `<text x="${x}" y="${y+4}" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">${c===0?'x'+(i+1):c===3?'ŷ':'h'}</text>`;
+      }
+    });
+  });
+  svg.innerHTML = h;
+
+  const msgs = [];
+  if (regState.dropout) msgs.push('<strong>Dropout (p=0,3):</strong> 30% neuron hidden dimatikan acak (✕) tiap batch agar tidak bergantung pada satu jalur neuron saja.');
+  if (regState.bn) msgs.push('<strong>BatchNorm1d:</strong> Menormalkan aktivasi antar-layer ke μ=0, σ=1 sehingga variansi antar-seed di E7 paling stabil (±0,0023).');
+  if (regState.wd) msgs.push('<strong>Weight Decay L2 (1e-4):</strong> Mengecilkan bobot yang terlalu ekstrem (garis tebal menyusut) agar batas keputusan lebih halus.');
+  document.getElementById('regExplain').innerHTML = msgs.length ? msgs.join('<br>') : 'Semua regularisasi OFF (seperti <strong>E5 / E3</strong>). Di Student Dropout, Early Stopping saja sudah sangat kuat menghentikan overfitting di Epoch 6!';
+}
+
+document.getElementById('togDropout').onclick = (e) => {
+  regState.dropout = !regState.dropout;
+  e.target.classList.toggle('active', regState.dropout);
+  e.target.textContent = `🎲 Dropout (p=0.3): ${regState.dropout ? 'ON' : 'OFF'}`;
+  renderRegSvg();
+};
+document.getElementById('togBN').onclick = (e) => {
+  regState.bn = !regState.bn;
+  e.target.classList.toggle('active', regState.bn);
+  e.target.textContent = `⚖️ BatchNorm1d: ${regState.bn ? 'ON' : 'OFF'}`;
+  renderRegSvg();
+};
+document.getElementById('togWD').onclick = (e) => {
+  regState.wd = !regState.wd;
+  e.target.classList.toggle('active', regState.wd);
+  e.target.textContent = `📉 Weight Decay (L2): ${regState.wd ? 'ON' : 'OFF'}`;
+  renderRegSvg();
+};
+document.getElementById('btnNextBatch').onclick = () => {
+  dropMask = dropMask.map(() => (Math.random() < 0.35 ? 1 : 0));
+  if (!dropMask.some(Boolean)) dropMask[1] = 1;
+  renderRegSvg();
+};
+
+// ===================== MODUL 7: HASIL MULTI-CLASS =====================
+const MC_EXPS = [
+  { id: 'E1 Baseline (32)', valAcc: 0.771, valF1: 0.702, testAcc: 0.798, testF1: 0.733, recEnr: 0.437, ep: 15 },
+  { id: 'E2 (64, 32)', valAcc: 0.769, valF1: 0.698, testAcc: 0.801, testF1: 0.732, recEnr: 0.412, ep: 9 },
+  { id: 'E3 (128, 64, 32)', valAcc: 0.771, valF1: 0.709, testAcc: 0.797, testF1: 0.742, recEnr: 0.513, ep: 6 },
+  { id: 'E4 E3 + Tanh', valAcc: 0.772, valF1: 0.707, testAcc: 0.816, testF1: 0.753, recEnr: 0.454, ep: 12 },
+  { id: 'E5 E3 + LeakyReLU ★', valAcc: 0.773, valF1: 0.712, testAcc: 0.792, testF1: 0.735, recEnr: 0.496, ep: 6, best: true },
+  { id: 'E6 E3 + Dropout', valAcc: 0.765, valF1: 0.693, testAcc: 0.797, testF1: 0.719, recEnr: 0.378, ep: 8 },
+  { id: 'E7 E3 + DO+BN+WD', valAcc: 0.768, valF1: 0.699, testAcc: 0.792, testF1: 0.717, recEnr: 0.395, ep: 8 },
+  { id: 'E8 E7 + SGD Mom.', valAcc: 0.758, valF1: 0.690, testAcc: 0.782, testF1: 0.716, recEnr: 0.445, ep: 15 },
+  { id: 'E9 E7 + lr 1e-4', valAcc: 0.762, valF1: 0.698, testAcc: 0.792, testF1: 0.740, recEnr: 0.538, ep: 58 },
+  { id: 'E10 E7 + Class Wt', valAcc: 0.721, valF1: 0.687, testAcc: 0.753, testF1: 0.722, recEnr: 0.723, ep: 8 },
+  { id: 'E11 (256,128,64)+CW', valAcc: 0.713, valF1: 0.678, testAcc: 0.776, testF1: 0.747, recEnr: 0.773, ep: 6 }
+];
+let mcMode = 'val';
+
+function renderMcExpBars() {
+  const isVal = mcMode === 'val';
+  document.getElementById('mcChartTitle').textContent = isVal
+    ? 'Perbandingan E1–E11 pada Validation Set (Macro-F1, Rata-rata 3 Seed)'
+    : 'Evaluasi Retrospektif E1–E11 pada Data Test (Macro-F1, 664 Mahasiswa)';
+  document.getElementById('mcChartSub').innerHTML = isVal
+    ? 'Pemilihan model terbaik diputuskan <strong>STRICT dari Validasi</strong>: <strong>E5 tertinggi (0,712)</strong>.'
+    : 'Walau E4 sedikit lebih tinggi di Test (0,753), <strong>E5 tetap model terpilih</strong> agar tidak melanggar aturan <em>test set leakage</em>!';
+  const rows = MC_EXPS.map(e => {
+    const v = isVal ? e.valF1 : e.testF1;
+    const pct = ((v - 0.60) / 0.20) * 100;
+    const col = e.best ? '#2dd4bf' : (!isVal && e.id.startsWith('E4') ? '#fbbf24' : '#38bdf8');
+    return { label: e.id, pct: Math.max(10, Math.min(100, pct)), color: col, txt: v.toFixed(3) };
+  });
+  renderBars('mcExpBars', rows, true);
+  document.getElementById('mcChoiceNote').innerHTML = isVal
+    ? '<strong>✅ Mengapa E5 Dipilih?</strong> Pada rata-rata 3 seed (42, 7, 2026), E5 mencatat Val Macro-F1 tertinggi (<code>0,7118 ± 0,0039</code>) dan konvergen cepat di epoch ~6.'
+    : '<strong>⚠️ Jawaban Pertanyaan Jebakan Dosen:</strong> "Jika kita mengganti pilihan ke E4 <em>setelah</em> mengintip data Test, itu disebut <em>selection bias</em>. Selisih 0,792 vs 0,816 pada 664 data cuma ~16 mahasiswa!"';
+}
+document.getElementById('mcModeVal').onclick = () => {
+  mcMode = 'val';
+  document.getElementById('mcModeVal').classList.add('active');
+  document.getElementById('mcModeTest').classList.remove('active');
+  renderMcExpBars();
+};
+document.getElementById('mcModeTest').onclick = () => {
+  mcMode = 'test';
+  document.getElementById('mcModeTest').classList.add('active');
+  document.getElementById('mcModeVal').classList.remove('active');
+  renderMcExpBars();
+};
+
+// Exact Confusion Matrix for E5
+function renderCmMulti() {
+  const labels = ['Dropout', 'Enrolled', 'Graduate'];
+  const mat = [
+    [167, 26, 21],
+    [19, 59, 41],
+    [9, 22, 300]
+  ];
+  const sums = [214, 119, 331];
+  let html = `<div class="cm-grid" style="grid-template-columns:76px repeat(3,1fr);">
+    <div></div><div class="cm-hdr">Pred Dropout</div><div class="cm-hdr">Pred Enrolled</div><div class="cm-hdr">Pred Graduate</div>`;
+  mat.forEach((row, r) => {
+    html += `<div class="cm-hdr" style="display:flex;align-items:center;justify-content:flex-end;padding-right:8px;">Asli ${labels[r]}</div>`;
+    row.forEach((v, c) => {
+      const pct = (v / sums[r]) * 100;
+      const diag = r === c;
+      const bg = diag ? `rgba(45,212,191,${0.18 + (pct/100)*0.42})` : `rgba(251,113,133,${0.08 + (pct/100)*0.45})`;
+      const txt = diag ? '#99f6e4' : '#fecdd3';
+      html += `<div class="cm-cell" style="background:${bg};color:${txt};" onclick="explainCmMulti(${r},${c},${v},${pct.toFixed(1)})">
+        <span class="big">${v}</span><span class="pct">${pct.toFixed(1)}%</span>
+      </div>`;
+    });
+  });
+  html += `</div>`;
+  document.getElementById('cmMultiBox').innerHTML = html;
+}
+window.explainCmMulti = function(r, c, v, pct) {
+  const labels = ['Dropout', 'Enrolled', 'Graduate'];
+  const box = document.getElementById('cmMultiInfo');
+  if (r === c) {
+    box.className = 'speak-box';
+    box.innerHTML = `<strong>✅ Prediksi Benar (${labels[r]}):</strong> Sebanyak <strong>${v} mahasiswa (${pct}%)</strong> dari kelas asli ${labels[r]} berhasil ditebak tepat oleh model E5.`;
+  } else {
+    box.className = 'speak-box warn';
+    box.innerHTML = `<strong>❌ Salah Klasifikasi:</strong> Sebanyak <strong>${v} mahasiswa (${pct}%)</strong> yang aslinya <strong>${labels[r]}</strong> tertebak sebagai <strong>${labels[c]}</strong>. ${r===1?'Ini terjadi karena nilai &amp; SKS mahasiswa Enrolled berada di antara Dropout dan Graduate!':''}`;
+  }
+};
+
+// Class Weight Trade-off
+let cwKey = 'e5';
+const CW_DATA = {
+  e5: { acc: 79.2, mf1: 73.5, enr: 49.6, shift: 0 },
+  e10: { acc: 75.3, mf1: 72.2, enr: 72.3, shift: 1 },
+  e11: { acc: 77.6, mf1: 74.7, enr: 77.3, shift: 2 }
+};
+function renderCwComparison() {
+  const d = CW_DATA[cwKey];
+  renderBars('cwBars', [
+    { label: 'Test Accuracy', pct: d.acc, color: '#38bdf8', txt: d.acc.toFixed(1) + '%' },
+    { label: 'Test Macro F1', pct: d.mf1, color: '#a78bfa', txt: d.mf1.toFixed(1) + '%' },
+    { label: 'Recall Enrolled ★', pct: d.enr, color: '#fbbf24', txt: d.enr.toFixed(1) + '%' }
+  ], true);
+
+  // Overlap illustration SVG
+  const svg = document.getElementById('svgOverlap');
+  const enrW = cwKey === 'e5' ? 95 : (cwKey === 'e10' ? 148 : 165);
+  const enrX = 250 - enrW / 2;
+  svg.innerHTML = `
+    <text x="250" y="18" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="700">Spektrum Performa Akademik (SKS &amp; Nilai Sem 1–2) &amp; Zona Keputusan Enrolled</text>
+    <rect x="24" y="42" width="175" height="54" rx="27" fill="rgba(251,113,133,0.22)" stroke="#fb7185" stroke-width="2"/>
+    <text x="95" y="73" text-anchor="middle" fill="#fecdd3" font-size="12" font-weight="800">Dropout</text>
+
+    <rect x="301" y="42" width="175" height="54" rx="27" fill="rgba(45,212,191,0.22)" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="405" y="73" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="800">Graduate</text>
+
+    <rect x="${enrX}" y="34" width="${enrW}" height="70" rx="16" fill="rgba(251,191,36,0.26)" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3"/>
+    <text x="250" y="64" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">Enrolled</text>
+    <text x="250" y="83" text-anchor="middle" fill="#fff" font-size="10.5">Recall ${d.enr}%</text>
+
+    <text x="250" y="124" text-anchor="middle" fill="#cbd5e1" font-size="10.5">${cwKey==='e5'?'Zona Enrolled sempit → banyak terhisap ke Graduate/Dropout':'Class Weight memperlebar sensitivitas zona Enrolled → lebih banyak mahasiswa berisiko terdeteksi!'}</text>
+  `;
+}
+document.querySelectorAll('#cwBtns .btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#cwBtns .btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    cwKey = b.dataset.cw;
+    renderCwComparison();
+  };
+});
+
+function renderBenchMulti() {
+  renderBars('benchMultiBars', [
+    { label: 'ANN E5 (Kami) ★', pct: 73.5, color: '#2dd4bf', txt: 'F1 0,735' },
+    { label: 'Gradient Boosting', pct: 72.1, color: '#38bdf8', txt: 'F1 0,721' },
+    { label: 'Logistic Regression', pct: 72.0, color: '#38bdf8', txt: 'F1 0,720' },
+    { label: 'Random Forest', pct: 71.7, color: '#a78bfa', txt: 'F1 0,717' },
+    { label: 'Decision Tree (d=5)', pct: 66.7, color: '#fbbf24', txt: 'F1 0,667' },
+    { label: 'Tebak Graduate Terus', pct: 22.2, color: '#fb7185', txt: 'F1 0,222' }
+  ], true);
+}
+
+// ===================== MODUL 8: HASIL BINARY & DETEKTIF 99.99% =====================
+const BIN_EXPS = [
+  ['E1 Baseline (32)', '0,99977', '0,99980', '25', '61,9s', false],
+  ['E2 (64, 32)', '0,99989', '0,99990', '25', '70,0s', false],
+  ['E3 (128, 64, 32) ★', '0,99997', '0,99998', '17', '59,4s', true],
+  ['E4 E3 + Tanh', '0,99994', '0,99995', '24', '71,9s', false],
+  ['E5 E3 + LeakyReLU', '0,99997', '0,99998', '17', '60,5s', false],
+  ['E6 E3 + DO+BN+WD', '0,99994', '0,99995', '21', '88,5s', false],
+  ['E7 E6 + SGD Mom.', '0,99997', '0,99998', '23', '89,1s', false],
+  ['E8 E6 + pos_weight', '0,99997', '0,99998', '21', '89,0s', false]
+];
+
+function renderBinTable() {
+  document.getElementById('binExpTable').innerHTML = `
+    <thead><tr><th>Eksperimen</th><th>Val Acc</th><th>Val F1</th><th>Best Ep</th><th>Waktu</th></tr></thead>
+    <tbody>${BIN_EXPS.map(r => `<tr class="${r[5]?'highlight':''}">
+      <td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td>
+    </tr>`).join('')}</tbody>`;
+}
+
+function renderCmBin() {
+  document.getElementById('cmBinBox').innerHTML = `
+    <div class="cm-grid" style="grid-template-columns:64px 1fr 1fr;">
+      <div></div><div class="cm-hdr">Pred Phish</div><div class="cm-hdr">Pred Legit</div>
+      <div class="cm-hdr" style="display:flex;align-items:center;">Asli Phish</div>
+      <div class="cm-cell" style="background:rgba(45,212,191,0.38);color:#99f6e4;"><span class="big">15.138</span><span class="pct">99,97%</span></div>
+      <div class="cm-cell" style="background:rgba(251,113,133,0.45);color:#fff;border-color:#fb7185;"><span class="big">4</span><span class="pct">Lolos!</span></div>
+      <div class="cm-hdr" style="display:flex;align-items:center;">Asli Legit</div>
+      <div class="cm-cell" style="background:rgba(148,163,184,0.12);color:#94a3b8;"><span class="big">0</span><span class="pct">0,00%</span></div>
+      <div class="cm-cell" style="background:rgba(45,212,191,0.42);color:#99f6e4;"><span class="big">20.228</span><span class="pct">100,0%</span></div>
+    </div>
+    <div style="font-size:0.74rem;color:var(--muted);margin-top:8px;line-height:1.4;">
+      Test Acc: <strong style="color:var(--teal)">99,989%</strong> · Prec: <strong>0,99980</strong> · Rec: <strong>1,00000</strong>
+    </div>`;
+}
+
+function renderRoc(animate = true) {
+  const svg = document.getElementById('svgRoc');
+  svg.innerHTML = `
+    <line x1="34" y1="18" x2="34" y2="176" stroke="#475569" stroke-width="1.5"/>
+    <line x1="34" y1="176" x2="220" y2="176" stroke="#475569" stroke-width="1.5"/>
+    <line x1="34" y1="176" x2="220" y2="18" stroke="#64748b" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <path id="rocPath" d="M34 176 L34 19 L220 19" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-dasharray="360" stroke-dashoffset="${animate ? 360 : 0}"/>
+    <text x="127" y="198" text-anchor="middle" fill="#94a3b8" font-size="10">False Positive Rate</text>
+    <text x="12" y="100" text-anchor="middle" fill="#94a3b8" font-size="10" transform="rotate(-90 12 100)">True Positive Rate</text>
+    <rect x="92" y="128" width="122" height="34" rx="8" fill="#070d1a" stroke="#2dd4bf"/>
+    <text x="153" y="149" text-anchor="middle" fill="#2dd4bf" font-size="11" font-weight="800">AUC = 1,00000</text>
+  `;
+  if (animate) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const p = document.getElementById('rocPath');
+      if (p) { p.style.transition = 'stroke-dashoffset 1.2s ease'; p.style.strokeDashoffset = '0'; }
+    }));
+  }
+}
+document.getElementById('btnReplayRoc').onclick = () => renderRoc(true);
+
+// Detective 99.99% Threshold Simulator
+function updateSimDist() {
+  const th = parseFloat(document.getElementById('slSimThresh').value);
+  document.getElementById('vSimThresh').textContent = th.toFixed(1);
+
+  // Approximate accuracy curve matching real PhiUSIIL URLSimilarityIndex distribution (99.63% at 98.5)
+  let acc;
+  if (th <= 98.5) acc = 99.63 - Math.pow((98.5 - th) / 14, 1.35) * 4.2;
+  else if (th < 100) acc = 99.63 + ((th - 98.5) / 1.5) * 0.04;
+  else acc = 99.67;
+  acc = Math.max(62, Math.min(99.67, acc));
+  document.getElementById('simAccOut').textContent = acc.toFixed(2).replace('.', ',') + '%';
+
+  const svg = document.getElementById('svgSimDist');
+  const toX = v => 35 + ((v - 0) / 100) * 455;
+  const tx = toX(th);
+
+  // Simulated histogram bars of Phishing (spread 10-98) and huge spike of Legitimate at 100
+  const phishBins = [12, 18, 28, 42, 54, 60, 52, 44, 34, 24, 18, 12, 8, 5, 3];
+  let bars = '';
+  phishBins.forEach((h, i) => {
+    const bx = 35 + i * 29;
+    bars += `<rect x="${bx}" y="${155 - h * 1.5}" width="24" height="${h * 1.5}" rx="4" fill="rgba(251,113,133,0.65)"/>`;
+  });
+  // Huge spike at 100 for Legitimate (134,850) + tiny red sliver (786 phishing)
+  bars += `<rect x="472" y="25" width="22" height="130" rx="4" fill="#2dd4bf"/>`;
+  bars += `<rect x="472" y="149" width="22" height="6" fill="#fb7185"/>`;
+
+  svg.innerHTML = `
+    <line x1="30" y1="155" x2="500" y2="155" stroke="#475569" stroke-width="1.5"/>
+    ${bars}
+    <line x1="${tx}" y1="16" x2="${tx}" y2="162" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4"/>
+    <rect x="${Math.min(395, Math.max(25, tx-55))}" y="8" width="112" height="22" rx="6" fill="#fbbf24"/>
+    <text x="${Math.min(451, Math.max(81, tx+1))}" y="23" text-anchor="middle" fill="#070d1a" font-size="10.5" font-weight="900">Batas &gt; ${th.toFixed(1)}</text>
+
+    <text x="190" y="45" text-anchor="middle" fill="#fecdd3" font-size="11.5" font-weight="800">Distribusi Phishing (0–98)</text>
+    <text x="430" y="55" text-anchor="end" fill="#2dd4bf" font-size="11.5" font-weight="800">100% Legitimate = 100 ──▶</text>
+    <text x="35" y="175" fill="#94a3b8" font-size="10">0</text>
+    <text x="260" y="175" text-anchor="middle" fill="#94a3b8" font-size="10">URLSimilarityIndex (50)</text>
+    <text x="483" y="175" text-anchor="middle" fill="#2dd4bf" font-size="10" font-weight="800">100</text>
+  `;
+}
+document.getElementById('slSimThresh').addEventListener('input', updateSimDist);
+
+function renderBenchBin() {
+  renderBars('benchBinBars', [
+    { label: 'ANN E3 (Kami) ★', pct: 99.989, color: '#2dd4bf', txt: '99,989%' },
+    { label: 'Decision Tree (d=2)', pct: 99.989, color: '#38bdf8', txt: '99,989%' },
+    { label: 'Logistic Regression', pct: 99.989, color: '#38bdf8', txt: '99,989%' },
+    { label: 'LR (Tanpa 5 Fitur Top)', pct: 99.90, color: '#a78bfa', txt: '99,90%' },
+    { label: '1 Aturan If-Else Saja', pct: 99.63, color: '#fbbf24', txt: '99,63%' }
+  ], true);
+}
+
+// ===================== MODUL 9: QUICK Q&A CHEAT SHEET =====================
+const QA_DATA = [
+  {
+    q: 'Kenapa akurasi Phishing mencapai 99,989%? Apakah tidak curiga overfitting / data leakage?',
+    a: 'Bukan overfitting (Train/Val/Test sama tinggi) dan bukan leakage (split dulu, scaler fit di Train saja, 5 kolom teks dibuang). Penyebabnya dataset memang nyaris terpisah sempurna: 100% URL Legitimate punya URLSimilarityIndex = 100, sehingga 1 aturan if-else saja sudah 99,63%, dan Decision Tree depth-2 / Logistic Regression juga 99,989%.',
+    tags: ['Binary', 'Leakage', '99,99%'], mod: 7
+  },
+  {
+    q: 'Di Student Dropout Data Test, E4 (Tanh) akurasinya 0,816 lebih tinggi dari E5 (0,792). Kenapa E5 yang dipilih?',
+    a: 'Karena pemilihan model WAJIB diputuskan dari Validation Set (3 seed), bukan Data Test! Di Validasi, E5 tertinggi (Val Macro-F1 0,7118 vs E4 0,7068). Mengganti model setelah mengintip data Test melanggar metodologi (test set leakage / selection bias).',
+    tags: ['Multi-Class', 'E4 vs E5', 'Metodologi'], mod: 6
+  },
+  {
+    q: 'Kenapa memakai Macro F1-Score di Student Dropout, bukan Accuracy saja?',
+    a: 'Karena kelas tidak seimbang (Graduate 50%, Dropout 32%, Enrolled 18%). Model malas yang selalu menebak Graduate saja sudah dapat Accuracy 49,9%, tapi Macro F1-nya cuma 0,222 karena bobot tiap kelas disamakan.',
+    tags: ['EDA', 'Imbalance', 'Macro F1'], mod: 0
+  },
+  {
+    q: 'Apa itu Data Leakage dan bagaimana kalian mencegahnya?',
+    a: 'Data leakage adalah bocornya informasi statistik data uji ke data latih. Kami mencegahnya dengan melakukan stratified split 70/15/15 terlebih dahulu, lalu memanggil fit_transform() HANYA pada X_train, dan hanya transform() pada X_val & X_test.',
+    tags: ['Preprocessing', 'Leakage', 'Scaler'], mod: 1
+  },
+  {
+    q: 'Kenapa fitur kategorikal di Student Dropout di-One-Hot Encoding, padahal di CSV sudah angka?',
+    a: 'Kode seperti Course=9254 atau 171 adalah kode nominal tanpa urutan. Jika dipakai mentah, perkalian bobot w·x akan mengira 9254 lebih besar dari 171. Kami pakai OneHotEncoder(min_frequency=10) agar tiap kategori punya bobot independen dan kategori langka digabung → total 127 fitur.',
+    tags: ['Preprocessing', 'OHE'], mod: 1
+  },
+  {
+    q: 'Kenapa kelas Enrolled paling sulit (F1 0,522) dan apa efek Class Weight?',
+    a: 'Enrolled kelas terkecil (18%) dan secara domain berada di zona tumpang tindih antara Graduate dan Dropout (41 dari 119 Enrolled ditebak Graduate). Class Weight (Enrolled=1,856) menaikkan penalti kelas minoritas sehingga Recall Enrolled melonjak 0,50 → 0,72 (E10) & 0,77 (E11), dengan trade-off akurasi total turun sedikit.',
+    tags: ['Multi-Class', 'Enrolled', 'Class Weight'], mod: 6
+  },
+  {
+    q: 'Apa beda Softmax vs Sigmoid, dan kenapa tidak dipasang di akhir forward() PyTorch?',
+    a: 'Softmax mengubah 3 logit menjadi probabilitas total 100% (multi-class); Sigmoid mengubah 1 logit ke 0–1 (binary). Keduanya tidak ditaruh di forward() karena sudah terintegrasi di CrossEntropyLoss dan BCEWithLogitsLoss dengan log-sum-exp trick yang lebih stabil secara numerik.',
+    tags: ['Teori', 'Softmax', 'Sigmoid', 'PyTorch'], mod: 3
+  },
+  {
+    q: 'Kenapa LeakyReLU menang di E5? Apa bedanya dengan ReLU dan Tanh?',
+    a: 'ReLU bisa mengalami Dying ReLU (gradien 0 saat z ≤ 0). LeakyReLU memberi kemiringan 0,01 di sisi negatif sehingga neuron tetap belajar. Tanh berpusat di 0 tapi rawan vanishing gradient saat |z| besar sehingga lebih lambat konvergen (12 epoch vs 6 epoch).',
+    tags: ['Teori', 'Aktivasi', 'ReLU'], mod: 2
+  },
+  {
+    q: 'Kenapa Adam lebih baik dari SGD Momentum, dan kenapa LR 0,0001 (E9) lambat?',
+    a: 'Adam menyesuaikan learning rate tiap bobot secara adaptif (momentum + variansi gradien), cocok untuk fitur sparse hasil OHE. LR 0,0001 terlalu kecil sehingga butuh 58 epoch (7x lebih lama) tanpa hasil lebih baik.',
+    tags: ['Optimizer', 'Adam', 'SGD'], mod: 4
+  },
+  {
+    q: 'Kenapa Dropout & BatchNorm tidak menaikkan skor Student Dropout, dan bagaimana cara kerja Early Stopping?',
+    a: 'Pada data kecil (3.096 latih), overfitting terjadi sangat cepat di epoch 6–15. Early Stopping memantau val_loss (patience 25) dan mengembalikan bobot terbaik via copy.deepcopy(state_dict) tepat di Epoch 6 — sehingga sudah sangat efektif dan tambahan Dropout 0,3 justru sedikit menahan kapasitas model.',
+    tags: ['Regularisasi', 'Early Stopping', 'Dropout'], mod: 5
+  },
+  {
+    q: 'Di PhiUSIIL ada 4 kesalahan dari 35.370 URL. Jenis error apa itu?',
+    a: 'Keempatnya adalah URL Phishing (0) yang lolos diprediksi sebagai Legitimate (1), sementara 0 URL Legitimate yang salah diblokir. Secara statistik (kelas positif=1) itu 4 False Positive, sedangkan dari sudut keamanan siber itu 4 missed phishing yang bisa diperketat dengan menaikkan threshold > 0,5.',
+    tags: ['Binary', 'Confusion Matrix', 'FP/FN'], mod: 7
+  },
+  {
+    q: 'Kenapa Multi-Class pakai 3 seed (batch 64), sedangkan Binary 1 seed (batch 2048)?',
+    a: 'Data validasi Multi-Class kecil (664 data) sehingga rawan fluktuasi inisialisasi acak — dirata-rata 3 seed (42, 7, 2026) agar adil. Validasi Binary sangat besar (35.369 URL) sehingga 1 seed sudah stabil, dan batch 2048 membuat training CPU cepat (~60 detik/eksperimen).',
+    tags: ['Eksperimen', 'Seed', 'Batch Size'], mod: 6
+  },
+  {
+    q: 'Pertanyaan Kode PyTorch: Kenapa harus opt.zero_grad(), model.eval(), torch.no_grad(), dan deepcopy?',
+    a: 'zero_grad() mencegah akumulasi gradien antar batch; model.eval() mematikan Dropout & memakai running stats BatchNorm; torch.no_grad() hemat RAM saat validasi/test; deepcopy(model.state_dict()) menyalin snapshot bobot agar tidak ikut tertimpa di epoch berikutnya.',
+    tags: ['PyTorch', 'Kode'], mod: 5
+  }
+];
+
+function renderQa(filter = '') {
+  const f = filter.trim().toLowerCase();
+  const list = QA_DATA.filter(item =>
+    !f || item.q.toLowerCase().includes(f) || item.a.toLowerCase().includes(f) || item.tags.some(t => t.toLowerCase().includes(f))
+  );
+  document.getElementById('qaList').innerHTML = list.length ? list.map(item => `
+    <div class="qa-item">
+      <div class="qa-q"><span>❓ ${item.q}</span></div>
+      <div class="qa-a">${item.a}</div>
+      <div class="qa-tags">
+        ${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+        <button class="btn primary" style="margin-left:auto;padding:5px 11px;font-size:0.75rem;" onclick="goModule(${item.mod})">🎬 Buka Animasi Modul ${item.mod + 1}</button>
+      </div>
+    </div>
+  `).join('') : '<p style="color:var(--muted);font-size:0.86rem;">Tidak ada pertanyaan cocok dengan kata kunci tersebut.</p>';
+}
+document.getElementById('qaSearch').addEventListener('input', e => renderQa(e.target.value));
+
+// ===================== INIT ALL =====================
+buildNav();
+animateEdaBars();
+renderPrep();
+updateNeuron();
+renderMlp();
+updateProbDemo();
+resetOptRace();
+drawEsCurve();
+renderRegSvg();
+renderMcExpBars();
+renderCmMulti();
+renderCwComparison();
+renderBenchMulti();
+renderBinTable();
+renderCmBin();
+renderRoc(false);
+updateSimDist();
+renderBenchBin();
+renderQa();
+</script>
+</body>
+</html>
