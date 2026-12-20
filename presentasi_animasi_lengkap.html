@@ -355,6 +355,42 @@
           </div>
         </div>
 
+        <!-- VISUAL DATASET EXPLORER (REAL CSV SAMPLES, COLUMN ANATOMY, CLASS PROFILES) -->
+        <div class="card" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <h2>🔬 Gambaran Visual Isi Dataset Asli (Anatomi Kolom, Sampel CSV &amp; Profil Kelas)</h2>
+              <p class="sub" style="margin-bottom:0;">Klik tombol di kanan untuk melihat isi baris nyata, struktur kolom, dan perbedaan rata-rata fitur tiap kelas dari kedua file CSV.</p>
+            </div>
+            <div class="pill-group">
+              <button class="btn active" id="dsViewMulti">🎓 Student Dropout (data.csv)</button>
+              <button class="btn" id="dsViewBin">🛡️ PhiUSIIL Phishing (CSV)</button>
+            </div>
+          </div>
+
+          <div class="stage-box" style="margin-bottom:14px;">
+            <svg id="svgDsAnatomy" class="vis" viewBox="0 0 980 175"></svg>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin-bottom:0;" id="dsTableTitle">📋 Sampel Baris Asli dari data.csv</h3>
+                <div class="pill-group" id="dsFilterBtns"></div>
+              </div>
+              <div style="overflow-x:auto;border:1px solid var(--border);border-radius:12px;">
+                <table class="mini-tbl" id="dsSampleTable"></table>
+              </div>
+            </div>
+
+            <div>
+              <h3 id="dsProfileTitle">📊 Profil Rata-Rata Fitur Tiap Kelas (Bukti Pola Data)</h3>
+              <div id="dsProfileBars"></div>
+              <div class="speak-box" id="dsProfileNote" style="margin-top:10px;"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="speak-box">
           <strong>🎙️ Poin Siap Jawab Dosen:</strong> "Kedua dataset kami pilih karena sangat kontras: Student Dropout kecil dan tidak seimbang (Enrolled hanya 18%) sehingga harus dinilai dengan <strong>Macro F1-Score</strong>; sedangkan PhiUSIIL 53x lebih besar dan fiturnya teknis (URL &amp; struktur HTML) yang sangat diskriminatif."
         </div>
@@ -855,7 +891,195 @@ function animateEdaBars() {
   renderBars('edaMultiBars', EDA_MULTI, true);
   renderBars('edaBinBars', EDA_BIN, true);
   renderBars('edaCorrBars', CORR_DATA[corrTab], true);
+  renderDatasetExplorer();
 }
+
+// ===================== VISUAL DATASET EXPLORER =====================
+let dsView = 'multi';
+let dsFilter = 'all';
+
+const DS_SAMPLES = {
+  multi: {
+    headers: ['Baris', 'Course', 'Usia', 'UKT', 'SKS S1', 'SKS S2', 'Nilai S2', 'Target'],
+    filters: ['all', 'Graduate', 'Enrolled', 'Dropout'],
+    rows: [
+      { cls: 'Dropout', cols: ['#0', '171', '20', 'Ya (1)', '0', '0', '0,00', 'Dropout'] },
+      { cls: 'Dropout', cols: ['#2', '9070', '19', 'Tdk (0)', '0', '0', '0,00', 'Dropout'] },
+      { cls: 'Enrolled', cols: ['#enr1', '9238', '18', 'Ya (1)', '1', '2', '11,00', 'Enrolled'] },
+      { cls: 'Enrolled', cols: ['#enr2', '9853', '18', 'Ya (1)', '6', '6', '13,50', 'Enrolled'] },
+      { cls: 'Graduate', cols: ['#3', '9773', '20', 'Ya (1)', '6', '5', '12,40', 'Graduate'] },
+      { cls: 'Graduate', cols: ['#4', '8014', '45', 'Ya (1)', '5', '6', '13,00', 'Graduate'] }
+    ]
+  },
+  bin: {
+    headers: ['URL Asli (dibuang)', 'Panjang', 'HTTPS', 'SimIndex', 'LineCode', 'Social', 'Label'],
+    filters: ['all', 'Legitimate', 'Phishing'],
+    rows: [
+      { cls: 'Legitimate', cols: ['southbankmosaics.com', '31', '1', '100,00', '558', '0', 'Legitimate (1)'] },
+      { cls: 'Legitimate', cols: ['uni-mainz.de', '23', '1', '100,00', '618', '1', 'Legitimate (1)'] },
+      { cls: 'Legitimate', cols: ['sfnmjournal.com', '26', '1', '100,00', '6.356', '1', 'Legitimate (1)'] },
+      { cls: 'Phishing', cols: ['teramill.com (http)', '22', '0', '82,64', '2', '0', 'Phishing (0)'] },
+      { cls: 'Phishing', cols: ['f0519141.xsph.ru', '26', '0', '55,28', '9', '0', 'Phishing (0)'] },
+      { cls: 'Phishing', cols: ['service-mitld.firebase..', '37', '1', '64,65', '16', '0', 'Phishing (0)'] }
+    ]
+  }
+};
+
+function renderDatasetExplorer() {
+  const isM = dsView === 'multi';
+  const svg = document.getElementById('svgDsAnatomy');
+
+  if (isM) {
+    svg.innerHTML = `
+      <rect x="16" y="42" width="185" height="90" rx="14" fill="#13223e" stroke="#38bdf8" stroke-width="2.2"/>
+      <text x="108" y="72" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">data.csv</text>
+      <text x="108" y="94" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">4.424 Baris × 37 Kolom</text>
+      <text x="108" y="114" text-anchor="middle" fill="#94a3b8" font-size="10.5">36 Fitur + 1 Target (3 Kelas)</text>
+
+      <path d="M201 87 L272 34" stroke="#a78bfa" stroke-width="2.4" fill="none" class="flow-fwd"/>
+      <path d="M201 87 L272 87" stroke="#38bdf8" stroke-width="2.4" fill="none" class="flow-fwd"/>
+      <path d="M201 87 L272 140" stroke="#2dd4bf" stroke-width="2.4" fill="none" class="flow-fwd"/>
+
+      <rect x="275" y="12" width="235" height="44" rx="10" fill="#20183a" stroke="#a78bfa" stroke-width="1.8"/>
+      <text x="392" y="31" text-anchor="middle" fill="#ddd6fe" font-size="11.5" font-weight="800">9 Fitur Kategorikal</text>
+      <text x="392" y="47" text-anchor="middle" fill="#94a3b8" font-size="9.8">Course, Pekerjaan Ortu, Status Nikah</text>
+
+      <rect x="275" y="65" width="235" height="44" rx="10" fill="#102840" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="392" y="84" text-anchor="middle" fill="#bae6fd" font-size="11.5" font-weight="800">19 Fitur Numerik</text>
+      <text x="392" y="100" text-anchor="middle" fill="#94a3b8" font-size="9.8">SKS &amp; Nilai Sem 1–2, Usia, GDP, Inflasi</text>
+
+      <rect x="275" y="118" width="235" height="44" rx="10" fill="#0d2f33" stroke="#2dd4bf" stroke-width="1.8"/>
+      <text x="392" y="137" text-anchor="middle" fill="#99f6e4" font-size="11.5" font-weight="800">8 Fitur Biner (0/1)</text>
+      <text x="392" y="153" text-anchor="middle" fill="#94a3b8" font-size="9.8">UKT Lancar, Beasiswa, Gender, Debtor</text>
+
+      <line x1="510" y1="34" x2="600" y2="34" stroke="#a78bfa" stroke-width="2.2" class="flow-fwd"/>
+      <line x1="510" y1="87" x2="600" y2="87" stroke="#38bdf8" stroke-width="2.2" class="flow-fwd"/>
+      <line x1="510" y1="140" x2="600" y2="140" stroke="#2dd4bf" stroke-width="2.2" class="flow-fwd"/>
+
+      <rect x="602" y="14" width="150" height="40" rx="9" fill="#182745" stroke="#a78bfa"/>
+      <text x="677" y="38" text-anchor="middle" fill="#ddd6fe" font-size="11" font-weight="800">OHE → 100 Kolom</text>
+
+      <rect x="602" y="67" width="150" height="40" rx="9" fill="#182745" stroke="#38bdf8"/>
+      <text x="677" y="91" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">Scaler → 19 Kolom</text>
+
+      <rect x="602" y="120" width="150" height="40" rx="9" fill="#182745" stroke="#2dd4bf"/>
+      <text x="677" y="144" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="800">Tetap → 8 Kolom</text>
+
+      <path d="M752 34 L810 87" stroke="#a78bfa" stroke-width="2.2" fill="none" class="flow-fwd"/>
+      <path d="M752 87 L810 87" stroke="#38bdf8" stroke-width="2.2" fill="none" class="flow-fwd"/>
+      <path d="M752 140 L810 87" stroke="#2dd4bf" stroke-width="2.2" fill="none" class="flow-fwd"/>
+
+      <rect x="812" y="42" width="152" height="90" rx="14" fill="#0d3336" stroke="#2dd4bf" stroke-width="2.5"/>
+      <text x="888" y="72" text-anchor="middle" fill="#2dd4bf" font-size="12" font-weight="800">INPUT ANN</text>
+      <text x="888" y="98" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">127 Fitur</text>
+      <text x="888" y="118" text-anchor="middle" fill="#fde68a" font-size="10">Output: 3 Kelas</text>
+    `;
+  } else {
+    svg.innerHTML = `
+      <rect x="16" y="42" width="185" height="90" rx="14" fill="#13223e" stroke="#2dd4bf" stroke-width="2.2"/>
+      <text x="108" y="70" text-anchor="middle" fill="#2dd4bf" font-size="12.5" font-weight="800">PhiUSIIL CSV</text>
+      <text x="108" y="93" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">235.795 URL × 56 Kolom</text>
+      <text x="108" y="113" text-anchor="middle" fill="#94a3b8" font-size="10.5">55 Atribut + 1 Label (2 Kelas)</text>
+
+      <path d="M201 87 L272 34" stroke="#fb7185" stroke-width="2.4" fill="none" stroke-dasharray="5 5"/>
+      <path d="M201 87 L272 87" stroke="#38bdf8" stroke-width="2.4" fill="none" class="flow-fwd"/>
+      <path d="M201 87 L272 140" stroke="#2dd4bf" stroke-width="2.4" fill="none" class="flow-fwd"/>
+
+      <rect x="275" y="12" width="235" height="44" rx="10" fill="#2a121b" stroke="#fb7185" stroke-width="1.8"/>
+      <text x="392" y="31" text-anchor="middle" fill="#fecdd3" font-size="11.5" font-weight="800">5 Kolom Teks / ID</text>
+      <text x="392" y="47" text-anchor="middle" fill="#fda4af" font-size="9.8">FILENAME, URL, Domain, TLD, Title</text>
+
+      <rect x="275" y="65" width="235" height="44" rx="10" fill="#102840" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="392" y="84" text-anchor="middle" fill="#bae6fd" font-size="11.5" font-weight="800">31 Fitur Numerik</text>
+      <text x="392" y="100" text-anchor="middle" fill="#94a3b8" font-size="9.8">URLSimilarityIndex, URLLength, LineOfCode</text>
+
+      <rect x="275" y="118" width="235" height="44" rx="10" fill="#0d2f33" stroke="#2dd4bf" stroke-width="1.8"/>
+      <text x="392" y="137" text-anchor="middle" fill="#99f6e4" font-size="11.5" font-weight="800">19 Fitur Biner (0/1)</text>
+      <text x="392" y="153" text-anchor="middle" fill="#94a3b8" font-size="9.8">IsHTTPS, HasSocialNet, HasCopyrightInfo</text>
+
+      <line x1="510" y1="34" x2="600" y2="34" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="510" y1="87" x2="600" y2="87" stroke="#38bdf8" stroke-width="2.2" class="flow-fwd"/>
+      <line x1="510" y1="140" x2="600" y2="140" stroke="#2dd4bf" stroke-width="2.2" class="flow-fwd"/>
+
+      <rect x="602" y="14" width="150" height="40" rx="9" fill="#2a121b" stroke="#fb7185"/>
+      <text x="677" y="38" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="800">✕ DIBUANG (0)</text>
+
+      <rect x="602" y="67" width="150" height="40" rx="9" fill="#182745" stroke="#38bdf8"/>
+      <text x="677" y="91" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="800">Scaler → 31 Kolom</text>
+
+      <rect x="602" y="120" width="150" height="40" rx="9" fill="#182745" stroke="#2dd4bf"/>
+      <text x="677" y="144" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="800">Tetap → 19 Kolom</text>
+
+      <path d="M752 87 L810 95" stroke="#38bdf8" stroke-width="2.2" fill="none" class="flow-fwd"/>
+      <path d="M752 140 L810 105" stroke="#2dd4bf" stroke-width="2.2" fill="none" class="flow-fwd"/>
+
+      <rect x="812" y="42" width="152" height="90" rx="14" fill="#0d3336" stroke="#2dd4bf" stroke-width="2.5"/>
+      <text x="888" y="72" text-anchor="middle" fill="#2dd4bf" font-size="12" font-weight="800">INPUT ANN</text>
+      <text x="888" y="98" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">50 Fitur</text>
+      <text x="888" y="118" text-anchor="middle" fill="#fde68a" font-size="10">Output: 1 Neuron</text>
+    `;
+  }
+
+  // Filter buttons + Sample Table
+  const cfg = DS_SAMPLES[dsView];
+  document.getElementById('dsTableTitle').textContent = isM
+    ? '📋 Sampel Baris Asli dari data.csv'
+    : '📋 Sampel Baris Asli dari PhiUSIIL_Phishing_URL_Dataset.csv';
+  document.getElementById('dsFilterBtns').innerHTML = cfg.filters.map(f =>
+    `<button class="btn ${dsFilter===f?'active':''}" onclick="setDsFilter('${f}')">${f==='all'?'Semua':f}</button>`
+  ).join('');
+
+  const rows = cfg.rows.filter(r => dsFilter === 'all' || r.cls === dsFilter);
+  const badgeCol = cls => (cls==='Graduate'||cls==='Legitimate') ? '#2dd4bf' : (cls==='Enrolled' ? '#fbbf24' : '#fb7185');
+  document.getElementById('dsSampleTable').innerHTML = `
+    <thead><tr>${cfg.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.cols.map((c, idx) =>
+      idx === r.cols.length - 1
+        ? `<td><strong style="color:${badgeCol(r.cls)}">${c}</strong></td>`
+        : `<td>${c}</td>`
+    ).join('')}</tr>`).join('')}</tbody>`;
+
+  // Class Average Profile Bars
+  if (isM) {
+    document.getElementById('dsProfileTitle').textContent = '📊 Profil Rata-Rata Tiap Kelas (Kenapa Enrolled Sulit?)';
+    renderBars('dsProfileBars', [
+      { label: 'Graduate · SKS Sem 2', pct: 61.8 * 1.5, color: '#2dd4bf', txt: '6,18 SKS' },
+      { label: 'Enrolled · SKS Sem 2', pct: 40.6 * 1.5, color: '#fbbf24', txt: '4,06 SKS' },
+      { label: 'Dropout  · SKS Sem 2', pct: 19.4 * 1.5, color: '#fb7185', txt: '1,94 SKS' },
+      { label: 'Graduate · Nilai Sem 2', pct: (12.7/16)*100, color: '#2dd4bf', txt: '12,70' },
+      { label: 'Enrolled · Nilai Sem 2', pct: (11.12/16)*100, color: '#fbbf24', txt: '11,12' },
+      { label: 'Dropout  · Nilai Sem 2', pct: (5.9/16)*100, color: '#fb7185', txt: '5,90' }
+    ], true);
+    document.getElementById('dsProfileNote').innerHTML =
+      '<strong>Terlihat Jelas di Data Asli:</strong> Baris <code>#enr2</code> (Enrolled) punya 6 SKS &amp; nilai 13,5 — persis profil Graduate! Rata-rata Enrolled berada persis di tengah, sehingga kelas ini paling sulit dipisahkan.';
+  } else {
+    document.getElementById('dsProfileTitle').textContent = '📊 Profil Rata-Rata Tiap Kelas (Kenapa Akurasi 99,99%?)';
+    renderBars('dsProfileBars', [
+      { label: 'Legit · SimilarityIndex', pct: 100, color: '#2dd4bf', txt: '100,00' },
+      { label: 'Phish · SimilarityIndex', pct: 49.62, color: '#fb7185', txt: '49,62' },
+      { label: 'Legit · Pakai HTTPS', pct: 100, color: '#2dd4bf', txt: '100,0%' },
+      { label: 'Phish · Pakai HTTPS', pct: 49.2, color: '#fb7185', txt: '49,2%' },
+      { label: 'Legit · HasSocialNet', pct: 79.5, color: '#38bdf8', txt: '79,5%' },
+      { label: 'Phish · HasSocialNet', pct: 2, color: '#fb7185', txt: '0,5%' }
+    ], true);
+    document.getElementById('dsProfileNote').innerHTML =
+      '<strong>Kontras Ekstrem di Data Asli:</strong> 100% URL Legitimate punya <code>URLSimilarityIndex = 100</code>, HTTPS 100%, dan rata-rata <strong>1.947 baris kode</strong>, sedangkan Phishing rata-rata hanya <strong>66 baris kode</strong>!';
+  }
+}
+
+window.setDsFilter = function(f) { dsFilter = f; renderDatasetExplorer(); };
+document.getElementById('dsViewMulti').onclick = () => {
+  dsView = 'multi'; dsFilter = 'all';
+  document.getElementById('dsViewMulti').classList.add('active');
+  document.getElementById('dsViewBin').classList.remove('active');
+  renderDatasetExplorer();
+};
+document.getElementById('dsViewBin').onclick = () => {
+  dsView = 'bin'; dsFilter = 'all';
+  document.getElementById('dsViewBin').classList.add('active');
+  document.getElementById('dsViewMulti').classList.remove('active');
+  renderDatasetExplorer();
+};
 document.getElementById('btnReplayEda').onclick = animateEdaBars;
 document.getElementById('corrTabMulti').onclick = () => {
   corrTab = 'multi';
