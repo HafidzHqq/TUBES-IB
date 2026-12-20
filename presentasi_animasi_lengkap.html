@@ -262,6 +262,113 @@
   }
   table.mini-tbl th { color: var(--cyan); font-weight: 700; background: var(--bg2); }
   table.mini-tbl tr.highlight { background: rgba(45,212,191,0.12); }
+
+  /* Guide & Glossary Page */
+  .btn.guide-nav {
+    background: linear-gradient(135deg, rgba(167,139,250,0.22), rgba(56,189,248,0.18));
+    border-color: rgba(167,139,250,0.55);
+    color: #ede9fe;
+  }
+  .btn.guide-nav:hover, .btn.guide-nav.active {
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    color: #06101e;
+    border-color: transparent;
+  }
+  .roadmap-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 980px) { .roadmap-flow { grid-template-columns: 1fr; } }
+  .rm-step {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--cyan);
+    border-radius: 13px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rm-step.s2 { border-top-color: var(--teal); }
+  .rm-step.s3 { border-top-color: var(--violet); }
+  .rm-step.s4 { border-top-color: var(--amber); }
+  .rm-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--amber);
+  }
+  .rm-step h3 { margin: 0; font-size: 0.92rem; color: var(--text); }
+  .rm-step p { font-size: 0.8rem; color: var(--muted); line-height: 1.48; flex: 1; }
+  .rm-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .rm-links .btn { padding: 5px 9px; font-size: 0.73rem; }
+
+  .topic-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    transition: border-color .18s;
+  }
+  .topic-card:hover { border-color: rgba(56,189,248,0.55); }
+  .topic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .topic-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topic-body { font-size: 0.85rem; color: #dbeafe; line-height: 1.6; }
+  .topic-points {
+    margin: 8px 0 0 18px;
+    font-size: 0.83rem;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+  .topic-points li { margin-bottom: 4px; }
+  .topic-points strong { color: var(--amber); }
+
+  .gloss-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 980px) { .gloss-grid { grid-template-columns: 1fr; } }
+  .gloss-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color .18s;
+  }
+  .gloss-card:hover { border-color: var(--teal); }
+  .gloss-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .gloss-term { font-size: 0.9rem; font-weight: 800; color: var(--teal); }
+  .gloss-cat {
+    font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: var(--card2); color: var(--violet); border: 1px solid var(--border); white-space: nowrap;
+  }
+  .gloss-def { font-size: 0.82rem; color: #dbeafe; line-height: 1.5; }
+  .gloss-ex { font-size: 0.77rem; color: var(--muted); line-height: 1.45; }
+  .gloss-foot { display: flex; justify-content: flex-end; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -294,7 +401,8 @@
         <span class="topbar-badge" id="topBadge">1 / 9</span>
       </div>
       <div class="topbar-right">
-        <span style="font-size:0.75rem;color:var(--muted);">Pintasan: <span class="kbd">←</span> <span class="kbd">→</span> atau <span class="kbd">1–9</span></span>
+        <button class="btn guide-nav" id="btnGuide" title="Buka Panduan Belajar, Penjelasan Lengkap & Glosarium (G)">📖 Panduan &amp; Glosarium</button>
+        <span style="font-size:0.75rem;color:var(--muted);">Pintasan: <span class="kbd">←</span> <span class="kbd">→</span> · <span class="kbd">1–9</span> · <span class="kbd">G</span></span>
         <button class="btn" id="prevMod">◀ Prev</button>
         <button class="btn primary" id="nextMod">Next ▶</button>
       </div>
@@ -776,6 +884,83 @@
         </div>
       </section>
 
+      <!-- ==================== HALAMAN KHUSUS: PANDUAN, MATERI LENGKAP & GLOSARIUM ==================== -->
+      <section class="module" id="mod-9">
+        <div class="hero-note">
+          <p><strong>📖 Panduan Belajar, Penjelasan Lengkap &amp; Glosarium ANN:</strong> Halaman khusus untuk memahami seluruh materi Tugas Besar dari nol secara bertahap. Setiap bagian dilengkapi <strong>tombol pintas langsung ke animasi terkait</strong> agar konsep dan visualisasinya langsung menyatu.</p>
+          <div class="pill-group" id="guideQuickJump">
+            <button class="btn active" onclick="scrollGuideTo('secRoadmap', this)">🗺️ Peta Belajar</button>
+            <button class="btn" onclick="scrollGuideTo('secMateri', this)">📚 Materi Lengkap</button>
+            <button class="btn" onclick="scrollGuideTo('secGlosarium', this)">📖 Glosarium</button>
+          </div>
+        </div>
+
+        <!-- 1. PETA BELAJAR: MULAI DARI MANA KE MANA -->
+        <div class="card" id="secRoadmap" style="margin-bottom:16px;">
+          <h2>🗺️ Panduan Memahami Materi — Mulai dari Mana ke Mana?</h2>
+          <p class="sub">Kalau masih bingung harus mulai belajar dari mana, ikuti <strong>4 tahap berurutan</strong> berikut (dari paling dasar sampai siap menghadapi tanya jawab UAS):</p>
+
+          <div class="roadmap-flow">
+            <div class="rm-step s1">
+              <span class="rm-badge">Tahap 1 · Kenali Datanya</span>
+              <h3>1. Data &amp; Preprocessing</h3>
+              <p>Pahami dulu soalnya: mana fitur (<code>X</code>) dan target (<code>y</code>), beda <em>Multi-Class</em> vs <em>Binary-Class</em>, lalu bagaimana data dibersihkan, distandardisasi, dan dibagi 70/15/15 tanpa <em>data leakage</em>.</p>
+              <div class="rm-links">
+                <button class="btn primary" onclick="goModule(0)">🎬 Modul 1: EDA</button>
+                <button class="btn" onclick="goModule(1)">🎬 Modul 2: Preprocessing</button>
+              </div>
+            </div>
+
+            <div class="rm-step s2">
+              <span class="rm-badge">Tahap 2 · Inti Mesin ANN</span>
+              <h3>2. Neuron, Aktivasi &amp; MLP</h3>
+              <p>Pelajari cara kerja 1 neuron (<code>z = Wx + b</code>), peran fungsi aktivasi (<code>ReLU</code>/<code>LeakyReLU</code>/<code>Tanh</code>), lalu gabungkan menjadi 3 hidden layer <code>(128, 64, 32)</code> hingga keluar probabilitas.</p>
+              <div class="rm-links">
+                <button class="btn teal" onclick="goModule(2)">🎬 Modul 3: 1 Neuron</button>
+                <button class="btn" onclick="goModule(3)">🎬 Modul 4: Full MLP</button>
+              </div>
+            </div>
+
+            <div class="rm-step s3">
+              <span class="rm-badge">Tahap 3 · Cara Model Belajar</span>
+              <h3>3. Optimizer &amp; Cegah Overfit</h3>
+              <p>Pahami bagaimana <em>Backpropagation</em> &amp; <strong>Adam</strong> memperbarui bobot lebih cepat dari SGD, serta mengapa <strong>Early Stopping</strong> menjadi kunci mencegah model menghafal data latih.</p>
+              <div class="rm-links">
+                <button class="btn primary" onclick="goModule(4)">🎬 Modul 5: Optimizer</button>
+                <button class="btn" onclick="goModule(5)">🎬 Modul 6: Overfitting</button>
+              </div>
+            </div>
+
+            <div class="rm-step s4">
+              <span class="rm-badge">Tahap 4 · Baca Hasil &amp; Q&amp;A</span>
+              <h3>4. Evaluasi &amp; Pertahanan UAS</h3>
+              <p>Bandingkan hasil uji Multi-Class (<em>Student Dropout</em> 79,2%) vs Binary-Class (<em>PhiUSIIL</em> 99,99%), pahami <em>trade-off class weight</em>, lalu latih jawaban cepat di panel Q&amp;A.</p>
+              <div class="rm-links">
+                <button class="btn teal" onclick="goModule(6)">🎬 Modul 7: Multi</button>
+                <button class="btn" onclick="goModule(7)">🎬 Modul 8: Binary</button>
+                <button class="btn" onclick="goModule(8)">🎬 Modul 9: Q&amp;A</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. PENJELASAN LENGKAP SETIAP MATERI + TOMBOL LANGSUNG KE ANIMASI -->
+        <div class="card" id="secMateri" style="margin-bottom:16px;">
+          <h2>📚 Penjelasan Lengkap Materi (Modul 1 – 9)</h2>
+          <p class="sub">Ringkasan konsep sederhana namun menyeluruh untuk setiap bagian proyek. Klik tombol <strong>🎬 Buka Animasi</strong> di kanan atas tiap materi untuk langsung melihat visualisasinya.</p>
+          <div id="guideTopicsContainer"></div>
+        </div>
+
+        <!-- 3. GLOSARIUM INTERAKTIF -->
+        <div class="card" id="secGlosarium">
+          <h2>📖 Glosarium Lengkap Istilah ANN &amp; Machine Learning</h2>
+          <p class="sub">Kamus istilah cepat dalam bahasa sederhana beserta contohnya di proyek ini. Gunakan kotak pencarian atau filter kategori di bawah.</p>
+          <input type="text" class="search-input" id="glossSearch" placeholder="🔍 Cari istilah... (contoh: logit, softmax, relu, leakage, pos_weight, epoch, macro f1, early stopping)" />
+          <div class="pill-group" id="glossCats" style="margin-bottom:6px;"></div>
+          <div class="gloss-grid" id="glossGrid"></div>
+        </div>
+      </section>
+
     </main>
   </div>
 </div>
@@ -791,7 +976,8 @@ const MODULES = [
   { id: 5, title: 'Overfitting, Early Stopping & Reg.', short: '6. Early Stopping & Reg.' },
   { id: 6, title: 'Hasil Multi-Class (Student Dropout)', short: '7. Hasil Multi-Class' },
   { id: 7, title: 'Hasil Binary-Class & Detektif 99,99%', short: '8. Hasil Binary & 99,99%' },
-  { id: 8, title: 'Kesimpulan & Cheat Sheet Q&A', short: '9. Kesimpulan & Q&A' }
+  { id: 8, title: 'Kesimpulan & Cheat Sheet Q&A', short: '9. Kesimpulan & Q&A' },
+  { id: 9, title: 'Panduan Belajar, Materi Lengkap & Glosarium', short: '📖 Panduan & Glosarium', isGuide: true }
 ];
 
 let currentMod = 0;
@@ -800,7 +986,7 @@ function buildNav() {
   const nav = document.getElementById('navList');
   nav.innerHTML = MODULES.map((m, i) => `
     <button class="nav-item ${i===0?'active':''}" data-mod="${i}">
-      <span class="nav-num">${i+1}</span>
+      <span class="nav-num">${m.isGuide ? '📖' : (i+1)}</span>
       <span>${m.short.replace(/^\d+\.\s*/, '')}</span>
     </button>
   `).join('');
@@ -813,9 +999,14 @@ function goModule(idx) {
   currentMod = (idx + MODULES.length) % MODULES.length;
   document.querySelectorAll('.module').forEach((el, i) => el.classList.toggle('active', i === currentMod));
   document.querySelectorAll('.nav-item').forEach((el, i) => el.classList.toggle('active', i === currentMod));
-  document.getElementById('topTitle').textContent = `Modul ${currentMod + 1} — ${MODULES[currentMod].title}`;
-  document.getElementById('topBadge').textContent = `${currentMod + 1} / ${MODULES.length}`;
-  document.getElementById('progressFill').style.width = `${((currentMod + 1) / MODULES.length) * 100}%`;
+  const isGuide = !!MODULES[currentMod].isGuide;
+  const guideBtn = document.getElementById('btnGuide');
+  if (guideBtn) guideBtn.classList.toggle('active', isGuide);
+  document.getElementById('topTitle').textContent = isGuide
+    ? '📖 Panduan Belajar, Materi Lengkap & Glosarium'
+    : `Modul ${currentMod + 1} — ${MODULES[currentMod].title}`;
+  document.getElementById('topBadge').textContent = isGuide ? 'Panduan' : `${currentMod + 1} / 9`;
+  document.getElementById('progressFill').style.width = isGuide ? '100%' : `${((currentMod + 1) / 9) * 100}%`;
 
   // Trigger entrance animations per module
   if (currentMod === 0) animateEdaBars();
@@ -831,6 +1022,7 @@ function goModule(idx) {
 
 document.getElementById('prevMod').onclick = () => goModule(currentMod - 1);
 document.getElementById('nextMod').onclick = () => goModule(currentMod + 1);
+document.getElementById('btnGuide').onclick = () => goModule(9);
 document.getElementById('toggleSidebar').onclick = () => document.getElementById('app').classList.toggle('compact');
 
 document.addEventListener('keydown', (e) => {
@@ -838,6 +1030,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') goModule(currentMod + 1);
   if (e.key === 'ArrowLeft') goModule(currentMod - 1);
   if (e.key >= '1' && e.key <= '9') goModule(parseInt(e.key, 10) - 1);
+  if (e.key.toLowerCase() === 'g') goModule(9);
   if (e.key.toLowerCase() === 'f') document.getElementById('app').classList.toggle('compact');
 });
 
@@ -2320,6 +2513,214 @@ function renderQa(filter = '') {
 }
 document.getElementById('qaSearch').addEventListener('input', e => renderQa(e.target.value));
 
+// ===================== HALAMAN PANDUAN, MATERI LENGKAP & GLOSARIUM =====================
+const GUIDE_TOPICS = [
+  {
+    mod: 0,
+    num: '01',
+    title: 'Pemahaman Dataset (EDA) — Mengenal Dua Kasus Klasifikasi',
+    summary: 'Sebelum membangun model ANN, kita wajib mengenali bentuk data: mana kolom fitur (X) sebagai petunjuk, mana kolom target (y) sebagai label yang ditebak, apakah ada data kosong/duplikat, dan apakah jumlah kelasnya seimbang.',
+    points: [
+      '<strong>Multi-Class (Student Dropout):</strong> 4.424 mahasiswa, 36 fitur awal, 3 kelas <em>tidak seimbang</em> (Graduate 49,9%, Dropout 32,1%, Enrolled 17,9%). Fitur terkuat: SKS lulus &amp; nilai semester 1–2, status bayar UKT, beasiswa.',
+      '<strong>Binary-Class (PhiUSIIL Phishing):</strong> 235.795 URL, 55 atribut awal, 2 kelas relatif seimbang (Legitimate 57,19% vs Phishing 42,81%). Fitur terkuat: <code>URLSimilarityIndex</code>, <code>IsHTTPS</code>, <code>HasSocialNet</code>, <code>LineOfCode</code>.',
+      '<strong>Kualitas Data:</strong> Kedua dataset memiliki 0 <em>missing value</em> dan 0 baris duplikat sehingga siap masuk tahap preprocessing.'
+    ]
+  },
+  {
+    mod: 1,
+    num: '02',
+    title: 'Preprocessing & Pencegahan Data Leakage',
+    summary: 'ANN hanya bisa memproses angka dengan skala seragam. Preprocessing mengubah data mentah menjadi matriks angka bersih sekaligus memastikan data validasi/uji tidak bocor ke proses pelatihan.',
+    points: [
+      '<strong>Seleksi &amp; Encoding:</strong> Di Student Dropout, 9 fitur kategorikal dipecah lewat <em>One-Hot Encoding</em> (36 → <strong>127 fitur</strong>). Di PhiUSIIL, 5 kolom teks/ID dibuang sehingga tersisa <strong>50 fitur</strong> numerik &amp; biner.',
+      '<strong>StandardScaler (Z-Score):</strong> Menyamakan skala fitur numerik ke rata-rata 0 dan simpangan baku 1 agar gradient descent stabil. Fitur biner (0/1) dibiarkan langsung (<em>passthrough</em>).',
+      '<strong>Stratified Split 70/15/15 &amp; Anti Data Leakage:</strong> Data dibagi 70% Train, 15% Validation, 15% Test dengan proporsi kelas terjaga. Encoder &amp; scaler <strong>hanya di-fit pada data Train</strong>, lalu di-transform ke Val dan Test.'
+    ]
+  },
+  {
+    mod: 2,
+    num: '03',
+    title: 'Anatomi 1 Neuron & Fungsi Aktivasi (ReLU, LeakyReLU, Tanh)',
+    summary: 'Satu neuron bekerja seperti juri: mengalikan tiap input dengan bobotnya, menambahkan bias (<code>z = Σ wᵢxᵢ + b</code>), lalu menyaringnya lewat fungsi aktivasi agar jaringan bisa menangkap pola non-linear.',
+    points: [
+      '<strong>ReLU:</strong> <code>max(0, z)</code> — cepat &amp; sederhana, tapi bila <code>z ≤ 0</code> neuron menjadi 0 (bisa memicu <em>Dying ReLU</em>). Terbaik di PhiUSIIL (E3).',
+      '<strong>LeakyReLU:</strong> Saat <code>z ≤ 0</code>, nilai dikali <code>0,01</code> agar neuron tidak mati total. Terbaik di Student Dropout (E5).',
+      '<strong>Tanh:</strong> Memampatkan output ke rentang <code>-1</code> hingga <code>+1</code>, berguna untuk perbandingan aktivasi klasik (E4).'
+    ]
+  },
+  {
+    mod: 3,
+    num: '04',
+    title: 'Arsitektur Full MLP, Forward Propagation, Loss & Backpropagation',
+    summary: 'Kumpulan neuron disusun menjadi Input Layer → Hidden Layer <code>(128 → 64 → 32)</code> → Output Layer. Model belajar dengan siklus berulang: menebak (Forward), mengukur kesalahan (Loss), lalu memperbaiki bobot mundur (Backpropagation).',
+    points: [
+      '<strong>Multi-Class Output:</strong> 3 neuron + <strong>Softmax</strong> (total probabilitas 100%) + <code>CrossEntropyLoss</code>.',
+      '<strong>Binary-Class Output:</strong> 1 neuron + <strong>Sigmoid</strong> (peluang 0–1, ambang 0,5) + <code>BCEWithLogitsLoss</code>.',
+      '<strong>Kenapa (128, 64, 32)?</strong> Bentuk mengerucut menyaring kombinasi pola luas di awal lalu memadatkannya menuju keputusan akhir.'
+    ]
+  },
+  {
+    mod: 4,
+    num: '05',
+    title: 'Optimizer (Adam vs SGD Momentum) & Learning Rate',
+    summary: 'Optimizer adalah mesin yang mengatur seberapa besar dan ke arah mana bobot diperbarui setelah gradien dihitung. Pemilihan optimizer &amp; learning rate sangat menentukan kecepatan konvergensi.',
+    points: [
+      '<strong>Adam (lr=0,001):</strong> Menyesuaikan langkah belajar secara adaptif per parameter — konvergen cepat di epoch 6 (Dropout) dan epoch 17 (PhiUSIIL).',
+      '<strong>SGD Momentum:</strong> Cenderung berosilasi dan sedikit kalah akurat pada data tabular kecil (E8 Multi-Class).',
+      '<strong>Learning Rate Terlalu Kecil (0,0001):</strong> Memperlambat pelatihan secara drastis (butuh 58 epoch pada E9) tanpa meningkatkan akurasi.'
+    ]
+  },
+  {
+    mod: 5,
+    num: '06',
+    title: 'Overfitting, Early Stopping & Teknik Regularisasi',
+    summary: 'Overfitting terjadi saat model terlalu menghafal data latih: Train Loss terus turun, tapi Validation Loss mulai naik. Regularisasi berperan sebagai rem agar model tetap jago di data baru.',
+    points: [
+      '<strong>Early Stopping:</strong> Memantau Validation Loss tiap epoch; berhenti otomatis bila tidak membaik selama <em>patience</em> epoch, lalu mengembalikan salinan bobot terbaik (<code>deepcopy</code>). Paling efektif di Student Dropout!',
+      '<strong>Dropout, BatchNorm &amp; Weight Decay (L2):</strong> Mematikan sebagian neuron acak saat latih, menormalkan skala antar-layer per mini-batch, dan membatasi besar bobot agar tidak ekstrem.'
+    ]
+  },
+  {
+    mod: 6,
+    num: '07',
+    title: 'Eksperimen & Evaluasi Multi-Class (Student Dropout E1–E11)',
+    summary: 'Sebelas konfigurasi diuji pada rata-rata 3 random seed (42, 7, 2026) untuk menjaga kestabilan pada 664 data validasi, lalu model terbaik diuji sekali pada 664 data test.',
+    points: [
+      '<strong>Model Terbaik (E5):</strong> 3 hidden layer <code>(128, 64, 32)</code>, LeakyReLU, Adam lr=0,001 → Test Accuracy <strong>0,792</strong>, Macro-F1 <strong>0,735</strong>, Weighted-F1 <strong>0,788</strong>.',
+      '<strong>Tantangan Kelas Enrolled:</strong> Hanya 17,9% data dan karakteristiknya berada di antara Dropout &amp; Graduate (F1 = 0,522).',
+      '<strong>Trade-off Class Weight (E10–E11):</strong> Menaikkan Recall Enrolled dari <strong>0,50 → 0,72–0,77</strong> dengan sedikit penurunan akurasi total (0,753–0,776).'
+    ]
+  },
+  {
+    mod: 7,
+    num: '08',
+    title: 'Eksperimen Binary-Class (PhiUSIIL E1–E8) & Analisis Akurasi 99,989%',
+    summary: 'Delapan konfigurasi diuji dengan batch size 2048 pada 235.795 URL (35.369 validasi, 35.370 test) menggunakan <code>BCEWithLogitsLoss</code> dan pengujian <code>pos_weight = 0,7486</code>.',
+    points: [
+      '<strong>Model Terbaik (E3):</strong> 3 hidden layer <code>(128, 64, 32)</code>, ReLU, Adam lr=0,001 → Test Accuracy <strong>0,99989</strong>, Precision <strong>0,99980</strong>, Recall <strong>1,00000</strong>, F1 <strong>0,99990</strong>, ROC-AUC <strong>1,00000</strong>.',
+      '<strong>Bukti Bebas Overfitting &amp; Leakage:</strong> Hanya 4 salah prediksi dari 35.370 URL uji (4 phishing lolos, 0 legitimate salah diblokir); akurasi tinggi karena 50 fitur teknis URL memang sangat diskriminatif.'
+    ]
+  },
+  {
+    mod: 8,
+    num: '09',
+    title: 'Perbandingan Akhir, Kesimpulan & Persiapan Tanya Jawab UAS',
+    summary: 'Menyatukan seluruh temuan dari kedua kasus agar mudah membandingkan karakter data perilaku manusia (Student Dropout) vs data teknis terstruktur (PhiUSIIL) saat sesi tanya jawab.',
+    points: [
+      '<strong>Kesamaan:</strong> Arsitektur mengerucut <code>(128, 64, 32)</code> + Adam lr=0,001 menjadi pemenang di kedua dataset.',
+      '<strong>Perbedaan:</strong> Student Dropout butuh perhatian pada Early Stopping &amp; Class Weight karena tumpang tindih kelas; PhiUSIIL konvergen nyaris sempurna karena fitur URL sangat jelas memisahkan kedua kelas.',
+      '<strong>Latihan Q&amp;A:</strong> Gunakan panel pencarian cepat di Modul 9 untuk langsung menemukan jawaban ringkas atas pertanyaan kritis dosen.'
+    ]
+  }
+];
+
+const GLOSSARY_DATA = [
+  { term: 'ANN / MLP', cat: 'Arsitektur & Aktivasi', def: 'Artificial Neural Network berjenis Multilayer Perceptron: jaringan saraf tiruan berlapis (Input → Hidden → Output) yang belajar mengenali pola non-linear dari data.', ex: 'Di proyek ini arsitektur terbaik keduanya memakai 3 hidden layer (128, 64, 32).', mod: 3 },
+  { term: 'Fitur (X) & Target (y)', cat: 'Data & Preprocessing', def: 'Fitur (X) adalah kolom petunjuk/masukan, sedangkan Target (y) adalah label jawaban yang ingin diprediksi model.', ex: 'Di PhiUSIIL: 50 kolom angka adalah X, kolom label (0/1) adalah y.', mod: 0 },
+  { term: 'Multi-Class vs Binary-Class', cat: 'Data & Preprocessing', def: 'Multi-Class memiliki lebih dari 2 kelas target; Binary-Class hanya memiliki 2 kelas target (0 dan 1).', ex: 'Student Dropout = 3 kelas (Multi-Class); PhiUSIIL = 2 kelas (Binary-Class).', mod: 0 },
+  { term: 'EDA (Exploratory Data Analysis)', cat: 'Data & Preprocessing', def: 'Tahap awal memeriksa ukuran data, tipe kolom, missing value, duplikat, distribusi kelas, dan korelasi fitur sebelum pemodelan.', ex: 'Hasil EDA: kedua dataset punya 0 missing value dan 0 duplikat.', mod: 0 },
+  { term: 'One-Hot Encoding', cat: 'Data & Preprocessing', def: 'Mengubah kolom kategori nominal (kode tanpa urutan) menjadi kolom-kolom biner 0/1 agar model tidak salah menganggap kode besar bernilai lebih tinggi.', ex: '9 fitur kategorikal Student Dropout di-encode sehingga 36 fitur menjadi 127 fitur input.', mod: 1 },
+  { term: 'StandardScaler (Z-Score)', cat: 'Data & Preprocessing', def: 'Menyamakan skala fitur numerik dengan rumus z = (x − μ) / σ agar rata-rata 0 dan simpangan baku 1.', ex: 'Mencegah fitur bernilai ribuan (LineOfCode) mendominasi fitur pecahan kecil.', mod: 1 },
+  { term: 'Stratified Split (70/15/15)', cat: 'Data & Preprocessing', def: 'Membagi data menjadi Train (70%), Validation (15%), dan Test (15%) sambil menjaga persentase tiap kelas tetap identik di ketiga bagian.', ex: 'Kelas Enrolled (17,9%) tetap 17,9% di Train, Val, maupun Test.', mod: 1 },
+  { term: 'Data Leakage', cat: 'Data & Preprocessing', def: 'Kebocoran informasi dari data Validation/Test ke proses pelatihan sehingga skor evaluasi tampak tinggi secara palsu.', ex: 'Dicegah dengan melakukan fit() scaler/encoder HANYA pada data Train.', mod: 1 },
+  { term: 'Neuron, Bobot (w) & Bias (b)', cat: 'Arsitektur & Aktivasi', def: 'Unit hitung dasar ANN yang mengalikan tiap input dengan bobot kepentingannya lalu menambah bias: z = Σ(w·x) + b.', ex: 'Bobot dan bias inilah angka yang terus diperbarui selama training.', mod: 2 },
+  { term: 'Logit', cat: 'Arsitektur & Aktivasi', def: 'Skor mentah keluaran Output Layer sebelum diubah menjadi probabilitas oleh Softmax atau Sigmoid.', ex: 'CrossEntropyLoss dan BCEWithLogitsLoss langsung menerima logit agar stabil secara numerik.', mod: 3 },
+  { term: 'ReLU & Dying ReLU', cat: 'Arsitektur & Aktivasi', def: 'Fungsi aktivasi max(0, z). Jika z ≤ 0 output jadi 0; bila neuron terus-terusan negatif, ia berhenti belajar (Dying ReLU).', ex: 'Dipakai pada model terbaik PhiUSIIL (E3).', mod: 2 },
+  { term: 'LeakyReLU', cat: 'Arsitektur & Aktivasi', def: 'Varian ReLU yang mengalikan nilai negatif dengan 0,01 (tidak dimatikan ke 0) untuk mencegah Dying ReLU.', ex: 'Dipakai pada model terbaik Student Dropout (E5).', mod: 2 },
+  { term: 'Tanh', cat: 'Arsitektur & Aktivasi', def: 'Fungsi aktivasi yang memampatkan angka ke rentang -1 sampai +1, berpusat di nol.', ex: 'Diuji pada eksperimen E4 di kedua dataset.', mod: 2 },
+  { term: 'Softmax & Sigmoid', cat: 'Arsitektur & Aktivasi', def: 'Aktivasi output: Softmax mengubah banyak logit menjadi probabilitas total 100% (Multi-Class); Sigmoid mengubah 1 logit menjadi peluang 0–1 (Binary-Class).', ex: 'Student Dropout pakai Softmax (3 neuron); PhiUSIIL pakai Sigmoid (1 neuron).', mod: 3 },
+  { term: 'Forward Propagation', cat: 'Training & Optimizer', def: 'Aliran data dari Input Layer melewati Hidden Layer hingga Output Layer untuk menghasilkan prediksi.', ex: 'Dijalankan setiap batch saat training maupun saat testing.', mod: 3 },
+  { term: 'Loss Function', cat: 'Training & Optimizer', def: 'Ukuran kuantitatif (denda) seberapa meleset prediksi model dibanding label asli. Semakin kecil loss, semakin tepat prediksi.', ex: 'CrossEntropyLoss (Multi-Class) & BCEWithLogitsLoss (Binary-Class).', mod: 3 },
+  { term: 'Backpropagation', cat: 'Training & Optimizer', def: 'Algoritma menghitung gradien kesalahan dari output mundur ke tiap bobot menggunakan aturan rantai kalkulus.', ex: 'Dijalankan melalui loss.backward() di PyTorch.', mod: 3 },
+  { term: 'Epoch & Mini-Batch', cat: 'Training & Optimizer', def: '1 Epoch = 1 putaran penuh seluruh data latih. Mini-Batch = potongan kecil data yang diproses sekaligus sebelum 1 kali update bobot.', ex: 'Student Dropout: batch 64; PhiUSIIL: batch 2048 agar ringan di CPU.', mod: 4 },
+  { term: 'Optimizer (Adam vs SGD)', cat: 'Training & Optimizer', def: 'Algoritma pembaru bobot berdasarkan gradien. Adam mengatur langkah belajar secara adaptif; SGD Momentum memakai langkah tetap dengan dorongan arah.', ex: 'Adam (lr=0,001) konvergen lebih cepat dan akurat di kedua dataset.', mod: 4 },
+  { term: 'Learning Rate (η / lr)', cat: 'Training & Optimizer', def: 'Besar langkah pembaruan bobot. Terlalu besar membuat loss loncat-loncat; terlalu kecil membuat training sangat lambat.', ex: 'lr=0,0001 pada E9 Student Dropout butuh 58 epoch (hampir 10× lebih lama dari E5).', mod: 4 },
+  { term: 'Overfitting', cat: 'Overfitting & Regularisasi', def: 'Model terlalu menghafal data latih: Train Loss terus turun, namun Validation Loss justru mulai naik saat menghadapi data baru.', ex: 'Terlihat pada Student Dropout mulai epoch 6–15.', mod: 5 },
+  { term: 'Early Stopping & Patience', cat: 'Overfitting & Regularisasi', def: 'Menghentikan training otomatis saat Validation Loss tidak membaik selama sejumlah epoch (patience), lalu mengembalikan bobot terbaik.', ex: 'Student Dropout: patience 25; PhiUSIIL: patience 5.', mod: 5 },
+  { term: 'Dropout', cat: 'Overfitting & Regularisasi', def: 'Mematikan sebagian neuron secara acak saat training (misal 30%) agar jaringan tidak bergantung pada satu jalur neuron saja.', ex: 'Diuji pada E6–E7 Student Dropout dan E6 PhiUSIIL (otomatis nonaktif saat model.eval()).', mod: 5 },
+  { term: 'Batch Normalization', cat: 'Overfitting & Regularisasi', def: 'Menormalkan distribusi nilai antar-layer di setiap mini-batch agar skala angka stabil selama pelatihan.', ex: 'Dipasang di antara Linear dan fungsi Aktivasi pada eksperimen regularisasi.', mod: 5 },
+  { term: 'Weight Decay (L2)', cat: 'Overfitting & Regularisasi', def: 'Penalti pada bobot bernilai besar agar garis keputusan tetap sederhana dan tidak ekstrem.', ex: 'Diatur lewat parameter weight_decay=1e-4 pada optimizer.', mod: 5 },
+  { term: 'Class Imbalance', cat: 'Evaluasi & Metrik', def: 'Kondisi ketika jumlah data antar kelas timpang sehingga model cenderung mengabaikan kelas minoritas.', ex: 'Student Dropout: Enrolled hanya 17,9% dibanding Graduate 49,9%.', mod: 6 },
+  { term: 'class_weight & pos_weight', cat: 'Evaluasi & Metrik', def: 'Pengali penalti loss agar kesalahan pada kelas yang lebih sedikit dihukum lebih berat. class_weight untuk Multi-Class; pos_weight untuk Binary-Class.', ex: 'E11 Student Dropout naikkan Recall Enrolled 0,50 → 0,77; PhiUSIIL pos_weight = 0,7486.', mod: 6 },
+  { term: 'Confusion Matrix', cat: 'Evaluasi & Metrik', def: 'Tabel perbandingan kelas aktual vs kelas prediksi untuk melihat secara detail di mana model benar dan di mana model salah tebak.', ex: 'Di PhiUSIIL test (35.370 URL): hanya 4 phishing salah ditebak legitimate, 0 false block.', mod: 7 },
+  { term: 'Accuracy, Precision, Recall', cat: 'Evaluasi & Metrik', def: 'Accuracy = total tebakan benar; Precision = ketepatan tebakan positif (tidak asal tuduh); Recall = kelengkapan deteksi positif (tidak ada yang lolos).', ex: 'Model E3 PhiUSIIL meraih Precision 0,99980 dan Recall 1,00000.', mod: 7 },
+  { term: 'F1-Score & Macro F1', cat: 'Evaluasi & Metrik', def: 'Rata-rata harmonik Precision dan Recall. Macro F1 merata-ratakan F1 semua kelas secara adil (bobot sama) tanpa peduli jumlah data.', ex: 'Model E5 Student Dropout: Accuracy 0,792 dan Macro F1 0,735.', mod: 6 },
+  { term: 'ROC-AUC', cat: 'Evaluasi & Metrik', def: 'Luas di bawah kurva ROC yang mengukur kemampuan model memisahkan kelas 0 dan 1 di seluruh ambang batas (1,0 = pemisahan sempurna).', ex: 'Model E3 PhiUSIIL mencapai ROC-AUC 1,00000 pada data test.', mod: 7 },
+  { term: 'Random Seed', cat: 'Training & Optimizer', def: 'Angka pengunci keacakan inisialisasi bobot & pembagian data agar hasil eksperimen konsisten dan dapat diulang (reproducible).', ex: 'Multi-Class dijalankan pada 3 seed (42, 7, 2026) untuk menghitung rata-rata ± std.', mod: 6 }
+];
+
+let activeGlossCat = 'Semua';
+
+function scrollGuideTo(id, btnEl) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (btnEl) {
+    document.querySelectorAll('#guideQuickJump .btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+}
+
+function renderGuideTopics() {
+  const wrap = document.getElementById('guideTopicsContainer');
+  if (!wrap) return;
+  wrap.innerHTML = GUIDE_TOPICS.map(t => `
+    <div class="topic-card">
+      <div class="topic-head">
+        <div class="topic-title">
+          <span class="nav-num" style="background:var(--cyan);color:#06101e;">${t.num}</span>
+          <span>${t.title}</span>
+        </div>
+        <button class="btn primary" onclick="goModule(${t.mod})">🎬 Buka Animasi Modul ${t.mod + 1} ▶</button>
+      </div>
+      <p class="topic-body">${t.summary}</p>
+      <ul class="topic-points">
+        ${t.points.map(pt => `<li>${pt}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+}
+
+function renderGlossCats() {
+  const cats = ['Semua', ...Array.from(new Set(GLOSSARY_DATA.map(g => g.cat)))];
+  const wrap = document.getElementById('glossCats');
+  if (!wrap) return;
+  wrap.innerHTML = cats.map(c => `
+    <button class="btn ${c === activeGlossCat ? 'active' : ''}" onclick="setGlossCat('${c}')">${c}</button>
+  `).join('');
+}
+
+function setGlossCat(cat) {
+  activeGlossCat = cat;
+  renderGlossCats();
+  renderGlossary(document.getElementById('glossSearch')?.value || '');
+}
+
+function renderGlossary(filter = '') {
+  const f = filter.trim().toLowerCase();
+  const list = GLOSSARY_DATA.filter(g => {
+    const matchCat = activeGlossCat === 'Semua' || g.cat === activeGlossCat;
+    const matchTxt = !f || g.term.toLowerCase().includes(f) || g.def.toLowerCase().includes(f) || g.ex.toLowerCase().includes(f) || g.cat.toLowerCase().includes(f);
+    return matchCat && matchTxt;
+  });
+  const grid = document.getElementById('glossGrid');
+  if (!grid) return;
+  grid.innerHTML = list.length ? list.map(g => `
+    <div class="gloss-card">
+      <div class="gloss-top">
+        <span class="gloss-term">${g.term}</span>
+        <span class="gloss-cat">${g.cat}</span>
+      </div>
+      <div class="gloss-def">${g.def}</div>
+      <div class="gloss-ex"><strong>Contoh di proyek:</strong> ${g.ex}</div>
+      <div class="gloss-foot">
+        <button class="btn teal" style="padding:4px 10px;font-size:0.74rem;" onclick="goModule(${g.mod})">🎬 Lihat Animasi (Modul ${g.mod + 1})</button>
+      </div>
+    </div>
+  `).join('') : '<p style="color:var(--muted);font-size:0.86rem;">Istilah tidak ditemukan. Coba kata kunci lain.</p>';
+}
+
+document.getElementById('glossSearch').addEventListener('input', e => renderGlossary(e.target.value));
+
 // ===================== INIT ALL =====================
 buildNav();
 animateEdaBars();
@@ -2340,6 +2741,9 @@ renderRoc(false);
 updateSimDist();
 renderBenchBin();
 renderQa();
+renderGuideTopics();
+renderGlossCats();
+renderGlossary();
 </script>
 </body>
 </html>
